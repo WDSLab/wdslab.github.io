@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-01",
+    "date": "2026.12.01",
+    "year": "2026",
+    "category": "Conferences",
+    "title": "APIEMS 2026 학술대회",
+    "description": "강준규 학생이 부산에서 개최된 APIEMS2026에서 1건의 Oral Presentation을 진행했습니다.",
+    "photos": [
+      "assets/gallery/2026-12-01-01.webp",
+      "assets/gallery/2026-12-01-02.webp",
+      "assets/gallery/2026-12-01-03.webp"
+    ]
+  },
+  {
     "id": "2026-11-20",
     "date": "2026.11.20",
     "year": "2026",
