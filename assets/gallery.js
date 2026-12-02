@@ -7,7 +7,7 @@
   // 사진 주소는 데이터에 'assets/…' 로 적혀 있음 — 페이지가 /news/ 폴더 주소라 뿌리(/)부터로 고쳐 쓴다
   const src = (p) => (/^([/]|https?:)/.test(p) ? p : `/${p}`);
   const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  let records = [];
+  const records = JSON.parse(document.getElementById('gallery-records').textContent);
   let currentRecord = 0;
   let currentPhoto = 0;
   // 9장씩 페이지 나누기 (다른 목록과 같은 모양 — site.js renderPager 와 같은 단추). 페이지가 미리 그려 둔 단추 줄이 있으면 그걸 쓴다
@@ -131,13 +131,4 @@
     updateLightbox();
   });
 
-  fetch('/assets/gallery.json').then((response) => {
-    if (!response.ok) throw new Error('gallery data');
-    return response.json();
-  }).then((data) => {
-    records = data;
-    if (!grid.children.length) render();   // 페이지가 미리 그려 둔 카드가 있으면 그대로 두고, 고르거나 찾을 때만 다시 그림
-  }).catch(() => {
-    grid.insertAdjacentHTML('beforebegin', '<p class="gallery-error">갤러리 정보를 불러오지 못했습니다.</p>');
-  });
 })();

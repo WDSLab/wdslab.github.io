@@ -4,7 +4,7 @@ layout: default
 title: News
 nav: news
 styles: [/assets/gallery.css?v=20261201-card-stretch]
-scripts: [/assets/gallery.js?v=20261023-reserve4]
+scripts: [/assets/gallery.js?v=20261202-gallery-data]
 ---
 <section class="pagehero"><div class="shell"><h1>News</h1></div></section>
 
@@ -36,6 +36,7 @@ scripts: [/assets/gallery.js?v=20261023-reserve4]
 <h2>Photo Archive</h2>
 {%- comment -%} 사진 기록도 검색·종류 단추 없이 9장씩 쪽으로만 (사용자 결정). 카드(첫 9장)·페이지 단추는 gallery.js 와 같은 모양으로 빌드 때 미리 그림 {%- endcomment -%}
 {%- assign gallery = site.data.gallery -%}
+<script type="application/json" id="gallery-records">{{ gallery | jsonify | replace: '<', '\u003c' }}</script>
 <div class="gallery-grid" id="gallery-grid" aria-live="polite">
 {%- for item in gallery limit: 9 -%}
   {%- assign photos = item.photos -%}
