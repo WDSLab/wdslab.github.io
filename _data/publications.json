@@ -1978,6 +1978,334 @@
   },
   {
     "year": 2026,
+    "title": "Demonstration-Based Reinforcement Learning for Multi-Objective Arctic Route Optimization under Time-Varying Sea Ice",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Explainable AI & Decision Support",
+    "authors": [
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
+    "title": "ArcticMotion-3D: A Heterogeneous Multi-Source 3D Latent Model with Motion-Residual Decomposition for Sea Ice Concentration Forecasting",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Spatiotemporal & Multimodal AI",
+    "authors": [
+      {
+        "name": "Younghwi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
+    "title": "SAR-RobEval: Robustness Evaluation and Performance Recovery of SAR Ship Detection under Gaussian and Speckle Noise",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Industrial AI",
+    "authors": [
+      {
+        "name": "Seulgi Ju",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Geunhong Min",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Minsoo Park",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
+    "title": "A Bare-Bones Text Recognizer with Area-Wise Deformable Attention for Korean License Plate Recognition",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Efficient & Edge AI",
+    "authors": [
+      {
+        "name": "Jungyu Kang",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
+    "title": "Improving Extrapolation of Data-Driven Chiller COP Models by Injecting Physics-Labeled Virtual Samples in Unmeasured Operating Regions",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Industrial AI",
+    "authors": [
+      {
+        "name": "Namgi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Noma Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Eunjeong Koo",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jin Min Cho",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunjong Noh",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
+    "title": "RowSAGE: Physics-Guided Graph In-Context Learning for Performance Prediction of Unseen VRF System Configurations",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Industrial AI",
+    "authors": [
+      {
+        "name": "Doohyun Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Noma Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Eunjeong Koo",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jin Min Cho",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunjong Noh",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
+    "title": "WC-Mixup: Physics-Aware Data Augmentation for Tabular Imbalanced Regression in VRF Total Capacity Prediction",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Industrial AI",
+    "authors": [
+      {
+        "name": "Dahyun Kang",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Noma Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Eunjeong Koo",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jin Min Cho",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunjong Noh",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
+    "title": "CA-SSM: A Compact Adaptive State-Space Model for Forecasting on Edge Devices",
+    "venue": "ICICIC2026 · Chongqing",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Efficient & Edge AI",
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-044"
+  },
+  {
+    "year": 2026,
     "title": "F4-SSM: Lightweight Multi-scale State Space Model for On-device Time Series Forecasting",
     "venue": "ICECET2026 · Rome",
     "status": "Presented",
