@@ -3430,8 +3430,10 @@
       {
         "name": "Sunghyun Sim",
         "lab": true,
-        "roles": [],
-        "corresponding_source": false
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
       }
     ],
     "venue_id": "venue-045"
