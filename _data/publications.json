@@ -1522,7 +1522,7 @@
     "jcr_year": 2025,
     "jcr_category": "ERGONOMICS",
     "if_as_listed_on_original": 3.6,
-    "top_percentile_as_listed_on_original": "Top 25%",
+    "top_percentile_as_listed_on_original": null,
     "research_area": "Explainable AI & Decision Support",
     "authors": [
       {
@@ -1554,7 +1554,6 @@
     "jcr_jif": 3.0
   },
   {
-    "top_percentile_as_listed_on_original": "Top 21.31%",
     "year": 2021,
     "title": "Vessel estimated time of arrival prediction system based on a path-finding algorithm",
     "venue": "Maritime Transport Research",
