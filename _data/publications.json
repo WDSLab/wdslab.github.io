@@ -1999,7 +1999,9 @@
       {
         "name": "Sunghyun Sim",
         "lab": true,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -2267,7 +2269,9 @@
       {
         "name": "Sunghyun Sim",
         "lab": true,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
