@@ -1,6 +1,8 @@
 [
   {
     "year": 2026,
+    "month": "Dec",
+    "month_note": "Lab announcement month",
     "title": "Reducing Plate Waste and Carbon Emissions in School Meal Services through Tray-Image Intake Sensing and Menu Optimization",
     "venue": "Waste Management",
     "status": "Published",
@@ -356,6 +358,8 @@
   },
   {
     "year": 2026,
+    "month": "Nov",
+    "month_note": "Lab announcement month",
     "title": "CF-JEPA: Mask-free Forward Prediction with Asymmetric Encoder Utilization for Time-series Representation Learning",
     "venue": "Knowledge-Based Systems",
     "status": "Published",

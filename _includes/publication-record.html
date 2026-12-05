@@ -1,7 +1,7 @@
 {%- assign p = include.paper -%}
 {%- capture search -%}{{ p.title }} {{ p.venue }} {{ p.year }}{%- endcapture -%}
 <article class="pub"{% if include.hidden %} hidden{% endif %} data-category="{{ p.category }}" data-area="{{ p.research_area | escape }}" data-search="{{ search | downcase | escape }}" id="{% include publication-anchor.html paper=p %}">
-<time>{{ p.year }}{% if p.month %}<small>{{ p.month }}</small>{% endif %}</time>
+<time>{{ p.year }}{% if p.month %}<small{% if p.month_note %} title="{{ p.month_note | escape }}"{% endif %}>{{ p.month }}</small>{% endif %}</time>
 <div>
 <h3>{{ p.title | escape }}</h3>
 {%- if p.authors.size > 0 -%}

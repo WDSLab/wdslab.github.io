@@ -11,11 +11,14 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const titleSet=new Set(pubs.map(x=>norm(x.title)));
  const metrics=metricRows.filter(x=>titleSet.has(norm(x.title)));
  const ifs=metrics.map(x=>x.if).filter(x=>Number.isFinite(x));
- const top=metrics.filter(x=>Number.isFinite(x.top_percent)&&x.top_percent<=10).length;
  const jcrPubs=pubs.filter(x=>x.jcr_year===2025 && ['Q1','Q2','Q3','Q4'].includes(x.jcr_quartile));
  const quartiles=Object.fromEntries(['Q1','Q2','Q3','Q4'].map(q=>[q,jcrPubs.filter(x=>x.jcr_quartile===q).length]));
  const jifs=jcrPubs.map(x=>x.jcr_jif).filter(x=>Number.isFinite(x));
- const top10=jcrPubs.filter(x=>(Number.isFinite(x.jcr_best_top_percent)&&x.jcr_best_top_percent<=10)||(x.top_percentile_as_listed_on_original==='Top 10%')).length;
+ const top15 = jcrPubs.filter(paper => {
+   const listed = paper.top_percentile_as_listed_on_original;
+   const percentile = paper.jcr_best_top_percent ?? Number(listed?.replace('Top ', '').replace('%', ''));
+   return percentile > 0 && percentile <= 15;
+ }).length;
  const set=(id,value)=>{const e=document.getElementById(id);if(e)e.textContent=value};
  set('impact-total-records',all.length);
  set('impact-published',pubs.length);
@@ -54,7 +57,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  
  set('impact-mean',jifs.length?(jifs.reduce((a,b)=>a+b,0)/jifs.length).toFixed(2):'—');
  set('impact-q1',quartiles.Q1);
- set('impact-top',top10);
+ set('impact-top',top15);
  ['Q1','Q2','Q3','Q4'].forEach(q=>set('impact-'+q.toLowerCase()+'-count',quartiles[q]));
  const years={};pubs.forEach(x=>{const k=String(x.year);years[k]=(years[k]||0)+1});
  const yearEntries=Object.entries(years).sort((a,b)=>Number(a[0])-Number(b[0]));

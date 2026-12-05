@@ -67,7 +67,7 @@
   .kpis strong { font-size: 28px; }
   .charts { grid-template-columns: 1fr; }
   .pub { grid-template-columns: 1fr; gap: 4px; }
-  .pub time small { display: inline; margin-left: 6px; }
+  .pub:not([data-category="International Journal"]) time small { display: inline; margin-left: 6px; }
 }
 @media (max-width: 480px) {
   .kpis { grid-template-columns: repeat(2, 1fr); }
