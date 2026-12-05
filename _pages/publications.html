@@ -95,7 +95,17 @@ scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
 {%- assign page_size = 7 -%}
 {%- assign pages = pubs.size | plus: page_size | minus: 1 | divided_by: page_size -%}
 <div class="pub-list" id="records" data-page-size="{{ page_size }}">
-{%- for p in pubs %}{% if forloop.index > page_size %}{% assign rec_hidden = true %}{% else %}{% assign rec_hidden = false %}{% endif %}{% include publication-record.html paper=p hidden=rec_hidden %}{% endfor -%}
+{%- assign pending = "" | split: "," -%}
+{%- assign remaining = "" | split: "," -%}
+{%- for paper in pubs -%}
+  {%- if paper.status == "In revision" or paper.status == "Submitted" -%}
+    {%- assign pending = pending | push: paper -%}
+  {%- else -%}
+    {%- assign remaining = remaining | push: paper -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign ordered_pubs = pending | concat: remaining -%}
+{%- for p in ordered_pubs %}{% if forloop.index > page_size %}{% assign rec_hidden = true %}{% else %}{% assign rec_hidden = false %}{% endif %}{% include publication-record.html paper=p hidden=rec_hidden %}{% endfor -%}
 </div>
 {% include pager.html pages=pages %}
 </div></section>
