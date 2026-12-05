@@ -3369,6 +3369,212 @@
     "venue_id": "venue-039"
   },
   {
+    "year": 2026,
+    "title": "해빙 위험도와 시간ㆍ비용을 고려한 강화학습 기반 북극항로 다목적 최적화",
+    "anchor": "ksie-arctic-2026",
+    "venue": "한국산업경영시스템학회 춘계학술대회",
+    "status": "Presented",
+    "category": "Domestic Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Explainable AI & Decision Support",
+    "authors": [
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Byungheon Lee",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-045"
+  },
+  {
+    "year": 2026,
+    "title": "엣지 기반 항만 자동화를 위한 경량 컨테이너 코드 인식 프레임워크",
+    "anchor": "ksie-container-2026",
+    "venue": "한국산업경영시스템학회 춘계학술대회",
+    "status": "Presented",
+    "category": "Domestic Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Efficient & Edge AI",
+    "authors": [
+      {
+        "name": "Jungyu Kang",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
+    "venue_id": "venue-045"
+  },
+  {
+    "year": 2026,
+    "title": "물리 제약 기반 데이터 증강을 통한 HVAC 시스템 외삽 예측 프레임워크",
+    "anchor": "cde-hvac-augmentation-2026",
+    "venue": "한국CDE학회 동계학술대회",
+    "status": "Presented",
+    "category": "Domestic Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Industrial AI",
+    "authors": [
+      {
+        "name": "Doohyun Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-046"
+  },
+  {
+    "year": 2026,
+    "title": "데이터 희소 조건에서 냉난방 공조 시스템 운전 예측을 위한 메모리 뱅크 기반 물리 유도 학습 프레임워크",
+    "anchor": "cde-hvac-memory-2026",
+    "venue": "한국CDE학회 동계학술대회",
+    "status": "Presented",
+    "category": "Domestic Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Industrial AI",
+    "authors": [
+      {
+        "name": "Namgi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-046"
+  },
+  {
+    "year": 2026,
+    "title": "도메인 특화 경량 비전 프레임워크: 컨테이너 BIC코드 인식을 중심으로",
+    "anchor": "cde-bic-2026",
+    "venue": "한국CDE학회 동계학술대회",
+    "status": "Presented",
+    "category": "Domestic Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Efficient & Edge AI",
+    "authors": [
+      {
+        "name": "Jungyu Kang",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Younghwi Kim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Seulgi Ju",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-046"
+  },
+  {
     "year": 2025,
     "title": "북극항로 운영을 위한 Multimodal-LLM 기반 해빙 농도 예측",
     "venue": "춘계대한산업공학회",
