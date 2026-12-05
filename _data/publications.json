@@ -35,10 +35,8 @@
       {
         "name": "Dohee Kim",
         "lab": false,
-        "roles": [
-          "교신저자"
-        ],
-        "corresponding_source": true
+        "roles": [],
+        "corresponding_source": false
       },
       {
         "name": "Sunghyun Sim",
