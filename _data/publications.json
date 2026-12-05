@@ -1981,6 +1981,37 @@
   },
   {
     "year": 2026,
+    "title": "Towards low-carbon port operations: Task-specific lightweight models for logistics identifier recognition",
+    "venue": "APIEMS2026 · Busan",
+    "status": "Presented",
+    "category": "International Conference",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Efficient & Edge AI",
+    "authors": [
+      {
+        "name": "Jungyu Kang",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-047"
+  },
+  {
+    "year": 2026,
     "title": "Demonstration-Based Reinforcement Learning for Multi-Objective Arctic Route Optimization under Time-Varying Sea Ice",
     "venue": "ICICIC2026 · Chongqing",
     "status": "Presented",
