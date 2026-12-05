@@ -15,7 +15,7 @@
     "jcr_jif": 7.3,
     "top_percentile_as_listed_on_original": "Top 15.7%",
     "jcr_category": null,
-    "if_as_listed_on_original": 7.2,
+    "if_as_listed_on_original": 7.3,
     "research_area": "Explainable AI & Decision Support",
     "authors": [
       {
@@ -3100,8 +3100,10 @@
       {
         "name": "Sunghyun Sim",
         "lab": true,
-        "roles": [],
-        "corresponding_source": false
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
       }
     ],
     "venue_id": "venue-033"
@@ -3403,7 +3405,7 @@
     "year": 2026,
     "title": "해빙 위험도와 시간ㆍ비용을 고려한 강화학습 기반 북극항로 다목적 최적화",
     "anchor": "ksie-arctic-2026",
-    "venue": "한국산업경영시스템학회 춘계학술대회",
+    "venue": "2026년 한국산업경영시스템학회 춘계학술대회 및 제24회 대학생프로젝트경진대회",
     "status": "Presented",
     "category": "Domestic Conference",
     "links": {},
@@ -3441,7 +3443,7 @@
     "year": 2026,
     "title": "엣지 기반 항만 자동화를 위한 경량 컨테이너 코드 인식 프레임워크",
     "anchor": "ksie-container-2026",
-    "venue": "한국산업경영시스템학회 춘계학술대회",
+    "venue": "2026년 한국산업경영시스템학회 춘계학술대회 및 제24회 대학생프로젝트경진대회",
     "status": "Presented",
     "category": "Domestic Conference",
     "links": {},
@@ -3473,7 +3475,7 @@
     "year": 2026,
     "title": "물리 제약 기반 데이터 증강을 통한 HVAC 시스템 외삽 예측 프레임워크",
     "anchor": "cde-hvac-augmentation-2026",
-    "venue": "한국CDE학회 동계학술대회",
+    "venue": "한국CDE학회 2026 동계학술대회",
     "status": "Presented",
     "category": "Domestic Conference",
     "links": {},
@@ -3511,7 +3513,7 @@
     "year": 2026,
     "title": "데이터 희소 조건에서 냉난방 공조 시스템 운전 예측을 위한 메모리 뱅크 기반 물리 유도 학습 프레임워크",
     "anchor": "cde-hvac-memory-2026",
-    "venue": "한국CDE학회 동계학술대회",
+    "venue": "한국CDE학회 2026 동계학술대회",
     "status": "Presented",
     "category": "Domestic Conference",
     "links": {},
@@ -3549,7 +3551,7 @@
     "year": 2026,
     "title": "도메인 특화 경량 비전 프레임워크: 컨테이너 BIC코드 인식을 중심으로",
     "anchor": "cde-bic-2026",
-    "venue": "한국CDE학회 동계학술대회",
+    "venue": "한국CDE학회 2026 동계학술대회",
     "status": "Presented",
     "category": "Domestic Conference",
     "links": {},
