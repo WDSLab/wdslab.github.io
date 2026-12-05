@@ -1987,7 +1987,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Efficient & Edge AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-023"
   },
   {
@@ -2001,7 +2016,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Industrial AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Doohyun Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-023"
   },
   {
@@ -2015,7 +2045,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Efficient & Edge AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jungyu Kang",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-023"
   },
   {
@@ -2032,7 +2077,36 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Spatiotemporal & Multimodal AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
     "venue_id": "venue-024"
   },
   {
@@ -2047,7 +2121,30 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Spatiotemporal & Multimodal AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Younghwi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
     "venue_id": "venue-024"
   },
   {
@@ -2064,7 +2161,30 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Efficient & Edge AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Doohyun Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Joongrock Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
     "venue_id": "venue-024"
   },
   {
@@ -2078,7 +2198,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Spatiotemporal & Multimodal AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Younghwi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-025"
   },
   {
@@ -2092,7 +2227,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Domain-Specific Foundation Models",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-025"
   },
   {
@@ -2106,7 +2256,30 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Explainable AI & Decision Support",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Younghwi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sangeun Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
     "venue_id": "venue-026"
   },
   {
@@ -2120,7 +2293,24 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Domain-Specific Foundation Models",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Dahyun Kang",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
     "venue_id": "venue-026"
   },
   {
@@ -2152,7 +2342,36 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Spatiotemporal & Multimodal AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Younghwi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
     "venue_id": "venue-028"
   },
   {
@@ -2267,7 +2486,28 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Eunhee Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-033"
   },
   {
