@@ -1,3 +1,11 @@
+- date: 2026.12.05
+  category: PUBLICATIONS
+  text: '강다현 학생이 제1저자로 참여한 “Reducing Plate Waste and Carbon Emissions in School Meal Services through Tray-Image Intake Sensing and Menu Optimization” 논문의 Waste Management 게재가 확정되었습니다. 축하합니다!'
+  links:
+  - type: details
+    url: publications/#paper-reducing-plate-waste-and-carbon-emissions-in-school-meal-services-through-tray-i
+  - type: github
+    url: https://github.com/WDSLab/CA-Menu
 - date: 2026.12.01
   category: CONFERENCE
   text: 강준규 학생이 부산에서 개최된 APIEMS2026에서 1건의 Oral Presentation을 진행했습니다.

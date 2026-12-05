@@ -1,5 +1,10 @@
 [
-    {
+  {
+    "title": "Reducing Plate Waste and Carbon Emissions in School Meal Services through Tray-Image Intake Sensing and Menu Optimization",
+    "if": 7.2,
+    "top_percent": null
+  },
+  {
     "title": "CF-JEPA: Mask-free Forward Prediction with Asymmetric Encoder Utilization for Time-series Representation Learning",
     "if": 8.0,
     "top_percent": 12.5
