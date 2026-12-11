@@ -3620,7 +3620,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Domain-Specific Foundation Models",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3634,7 +3649,28 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Spatiotemporal & Multimodal AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Namgi Kim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3648,7 +3684,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Efficient & Edge AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Doohyun Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3662,7 +3713,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Domain-Specific Foundation Models",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-041"
   },
   {
@@ -3677,7 +3743,22 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Spatiotemporal & Multimodal AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Younghwi Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-041"
   },
   {
