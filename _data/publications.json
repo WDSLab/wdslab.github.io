@@ -3782,7 +3782,52 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Explainable AI & Decision Support",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Suhyeon Jo",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jaehyeon Heo",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Gawon Lee",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Segil Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3796,7 +3841,52 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jaehyeon Heo",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Suhyeon Jo",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Gawon Lee",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Segil Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3824,7 +3914,34 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Efficient & Edge AI",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Bori Yoon",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Eunhee Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "김병관",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3838,7 +3955,28 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3853,7 +3991,40 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Doohyun Kim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "김민희",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3896,7 +4067,28 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3910,7 +4102,40 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Hyemee Kim",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jaehoon Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Yongju Baek",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   },
   {
@@ -3924,7 +4149,46 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Hyemee Kim",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "RyeJi Jeong",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Yulim Choi",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-041"
   },
   {
@@ -3938,7 +4202,46 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Dohee Kim",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyemee Kim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Yulim Choi",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Heesung Yun",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-040"
   }
 ]
