@@ -3824,7 +3824,9 @@
       {
         "name": "Hyerim Bae",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -3883,7 +3885,9 @@
       {
         "name": "Hyerim Bae",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -3936,9 +3940,11 @@
         "corresponding_source": false
       },
       {
-        "name": "김병관",
+        "name": "Byeonggwan Kim",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -3973,7 +3979,9 @@
       {
         "name": "Hyerim Bae",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -4013,7 +4021,7 @@
         "corresponding_source": false
       },
       {
-        "name": "김민희",
+        "name": "Minhee Kim",
         "lab": false,
         "roles": [],
         "corresponding_source": false
@@ -4021,7 +4029,9 @@
       {
         "name": "Sunghyun Sim",
         "lab": true,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -4038,7 +4048,24 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Explainable AI & Decision Support",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-041"
   },
   {
@@ -4052,7 +4079,24 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Representation & Self-Supervised Learning",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Changwan Kang",
+        "lab": false,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": false
+      }
+    ],
     "venue_id": "venue-043"
   },
   {
@@ -4085,7 +4129,9 @@
       {
         "name": "Hyerim Bae",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -4132,7 +4178,9 @@
       {
         "name": "Yongju Baek",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -4185,7 +4233,9 @@
       {
         "name": "Hyerim Bae",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
@@ -4238,7 +4288,9 @@
       {
         "name": "Heesung Yun",
         "lab": false,
-        "roles": [],
+        "roles": [
+          "교신저자"
+        ],
         "corresponding_source": false
       }
     ],
