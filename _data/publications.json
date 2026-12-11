@@ -3904,7 +3904,36 @@
     "jcr_year": null,
     "jcr_category": null,
     "research_area": "Domain-Specific Foundation Models",
-    "authors": [],
+    "authors": [
+      {
+        "name": "Bori Yoon",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "SeKil Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
     "venue_id": "venue-042"
   },
   {
