@@ -119,7 +119,7 @@
         const item = el('li', 'member-achievement-item');
         item.append(el('strong', 'member-record-title', paper.title));
         item.append(el('p', 'member-record-meta', [paper.year, paper.venue, paper.status].filter(Boolean).join(' · ')));
-        const member = paper.authors.find((author) => author.name === memberName(info.closest('.member-detail')));
+        const member = paper.authors.find((author) => (author.member_name || author.name) === memberName(info.closest('.member-detail')));
         if (member?.roles?.length) item.append(el('p', 'member-record-role', member.roles.map((r) => roleNames[r] || r).join(' · ')));
         addLinks(item, paperLinks(paper));
         list.append(item);
@@ -187,7 +187,7 @@
       const info = card.querySelector('.member-info');
       if (!name || !info) return;
 
-      const papers = publications.filter((paper) => (paper.category === 'International Journal' || paper.category === 'Domestic Journal') && (paper.authors || []).some((author) => author.name === name))
+      const papers = publications.filter((paper) => (paper.category === 'International Journal' || paper.category === 'Domestic Journal') && (paper.authors || []).some((author) => (author.member_name || author.name) === name))
         .sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
       const publishedJournals = papers.filter((paper) => paper.status === 'Published');
       const hasImpactFactor = (paper) => paper.if_as_listed_on_original !== null && paper.if_as_listed_on_original !== undefined && paper.if_as_listed_on_original !== '';

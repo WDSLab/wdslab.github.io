@@ -1,6 +1,160 @@
 [
   {
     "year": 2026,
+    "title": "Stabilization-First Management and Surgical Outcomes in Post-Infarction Ventricular Septal Rupture: A Retrospective Single-Center Study",
+    "venue": "BMC Cardiovascular Disorders",
+    "status": "Submitted",
+    "category": "International Journal",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Explainable AI & Decision Support",
+    "authors": [
+      {
+        "name": "Chang Hun Kim",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Chee-hoon Lee",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Mi Hee Lim",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Younju Rhee",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Changwon Shin",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyung Gon Je",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Soo Yong Lee",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      },
+      {
+        "name": "Min Ho Ju",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
+    "venue_id": "venue-048"
+  },
+  {
+    "year": 2026,
+    "title": "Time–cost voyage planning on the Northern Sea Route by learning from optimal routes within observed merchant traffic",
+    "venue": "Transportation Research Part E",
+    "status": "Submitted",
+    "category": "International Journal",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Spatiotemporal & Multimodal AI",
+    "authors": [
+      {
+        "name": "Seungwoo Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-049"
+  },
+  {
+    "year": 2026,
+    "title": "Physics-guided virtual-sample training for improving the extrapolation performance of chiller COP prediction",
+    "venue": "Applied Energy",
+    "status": "Submitted",
+    "category": "International Journal",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Industrial AI",
+    "authors": [
+      {
+        "name": "Namki Kim",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false,
+        "member_name": "Namgi Kim"
+      },
+      {
+        "name": "Noma Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Eunjeong Koo",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Jin Min Cho",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-050"
+  },
+  {
+    "year": 2026,
     "month": "Dec",
     "month_note": "Lab announcement month",
     "title": "Reducing Plate Waste and Carbon Emissions in School Meal Services through Tray-Image Intake Sensing and Menu Optimization",
