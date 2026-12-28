@@ -345,11 +345,11 @@ html.js:not(.view-2) [data-panel="2"], html.js.view-2 [data-panel="1"] { display
 .coop-section { padding: 48px 0 56px; }   /* 회색 News 구간 다음 흰 띠 */
 html.js main .coop-section > .shell { opacity: 1; transform: none; transition: none; }   /* 로고 띠는 스크롤 등장 효과 없음 — 이미 움직이는 띠가 또 올라오면 이질감 (사용자 지적) */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: coop-move 55s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: coop-move 86s linear infinite; }
 @keyframes coop-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .coop-row { display: flex; align-items: center; gap: 56px; margin: 0; padding: 0 28px; list-style: none; }
 .coop-item { display: flex; align-items: center; justify-content: center; height: 56px; flex: none; }
-.coop-item img { display: block; height: 36px; width: auto; }
+.coop-item img { display: block; height: 36px; width: auto; max-width: 260px; object-fit: contain; }
 .coop-item span { font-size: var(--fs-item); font-weight: 600; letter-spacing: -0.01em; color: var(--navy); white-space: nowrap; }   /* 로고 파일이 없는 기관은 이름 글자로 */
 
 @media (prefers-reduced-motion: reduce) {
