@@ -1,5 +1,5 @@
 # 과제 지원 기관 로고 (assets/partners/). 키는 projects.yml 의 funder 글자 그대로. 로고 파일이 없는 기관은 abbr 글자로 보임 (projects.html 달력 카드)
-# 출처: 각 기관 홈페이지 머리글 로고(nrf·keit·kicox·kriso·rims·mss·lg·cwnu), 교육부·해양수산부는 정부상징 공식 로고(Wikimedia Commons). IITP·KIMST 는 사용자가 준 AI 파일.
+# 출처: 각 기관 홈페이지 머리글 로고(nrf·keit·kicox·kriso·rims·mss·lg·cwnu·dferi·nia·ksd·bipa·kmi), 교육부·해양수산부는 정부상징 공식 로고(Wikimedia Commons). IITP·KIMST 는 사용자가 준 AI 파일. iochord 는 JointJS 고객 소개 페이지.
 "중소조선연구원": { file: rims.png }
 "한국산업단지공단": { file: kicox.svg }
 "한국산업기술기획평가원": { file: keit.png }
@@ -21,8 +21,11 @@
 "부산테크노파크": { file: btp.png }
 "부산교육청": { file: pen.png }
 "강원특별자치도교육청": { file: gwe.png }
+"대구미래교육연구원": { file: dferi.png }
+"한국지능정보사회진흥원": { file: nia.png }
+"한국예탁결제원": { file: ksd.png }
+"부산정보산업진흥원": { file: bipa.png }
+"KMI": { file: kmi.png }
+"아이오코드": { file: iochord.png }
 # 로고 파일이 아직 없는 기관: 약자 글자
-"한국지능정보사회진흥원": { abbr: NIA }
-"한국예탁결제원": { abbr: KSD }
 "중소기업기술정보진흥원": { abbr: TIPA }
-"부산정보산업진흥원": { abbr: BIPA }
