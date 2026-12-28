@@ -3,7 +3,7 @@ permalink: /people/
 layout: default
 title: People
 nav: people
-styles: [/assets/members.css?v=20261228-type]
+styles: [/assets/members.css?v=20261228-profile]
 scripts: [/assets/members.js?v=20261228-dialog]
 ---
 {%- assign pi = site.data.people.professor -%}
@@ -32,8 +32,8 @@ scripts: [/assets/members.js?v=20261228-dialog]
   <details class="pi-cv-part" open><summary><h3>Education <span class="pi-cv-count">{{ pi.education.size }}</span></h3></summary><ul class="pi-timeline">
     {%- for e in pi.education %}<li><time>{{ e.period }}</time><div><strong>{{ e.title }}</strong><span>{{ e.place }}{% if e.dissertation %} · Dissertation: <i>{{ e.dissertation }}</i>{% endif %}{% if e.advisor %} · Advisor: {{ e.advisor }}{% endif %}</span></div></li>{% endfor -%}
   </ul></details>
-  <details class="pi-cv-part pi-cv-wide" open><summary><h3>External Appointments <span class="pi-cv-count">{{ pi.external.size }}</span></h3></summary><ul class="pi-timeline">
-    {%- for a in pi.external %}<li><time>{{ a.period }}</time><div><strong>{{ a.title }}</strong></div></li>{% endfor -%}
+  <details class="pi-cv-part pi-cv-wide" open><summary><h3>External Appointments <span class="pi-cv-count">{{ pi.external.size }}</span></h3></summary><ul class="pi-timeline has-logos">
+    {%- for a in pi.external %}<li><time>{{ a.period }}</time><img src="{{ '/assets/partners/' | append: a.logo | relative_url }}" alt=""><div><strong>{{ a.title }}</strong></div></li>{% endfor -%}
   </ul></details>
 </div>
 </div></section>
@@ -55,7 +55,14 @@ scripts: [/assets/members.js?v=20261228-dialog]
   <article class="member-detail"><img class="member-photo" src="{{ m.photo | relative_url }}" alt="{{ m.name_en }}" loading="lazy">
   <div class="member-info"><h3>{{ m.name_ko }} <span>{{ m.name_en }}</span></h3>
     {%- if m.interests %}<p class="member-interests">{{ m.interests | replace: '; ', ' · ' | escape }}</p>{% endif -%}
+    {%- for e in m.education %}<p class="member-edu">{{ e | escape }}</p>{% endfor -%}
     {%- if m.since %}<p class="member-since">Since {{ m.since }}</p>{% endif -%}
+    {%- if m.email or m.links %}
+    <div class="member-links">
+      {%- if m.email %}<button type="button" data-copy="{{ m.email | escape }}" title="{{ m.email | escape }}" aria-label="Copy email of {{ m.name_en }}">{% include profile-icon.html type="email" %}<span data-copy-label></span></button>{% endif -%}
+      {%- for l in m.links %}<a href="{{ l.url | escape }}" target="_blank" rel="noopener noreferrer" title="{{ l.label }}" aria-label="{{ l.label }} of {{ m.name_en }}">{% include profile-icon.html type=l.type %}</a>{% endfor -%}
+    </div>
+    {%- endif %}
   </div>
   <div class="member-picks">
     {%- assign picks = "" | split: "" -%}{%- if m_top -%}{%- assign picks = picks | push: m_top -%}{%- endif -%}{%- if m_second -%}{%- assign picks = picks | push: m_second -%}{%- endif -%}

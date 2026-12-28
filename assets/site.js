@@ -74,12 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
     return ok;
   };
   document.querySelectorAll('button[data-copy]').forEach((button) => {
-    const label = button.textContent;
+    const text = button.querySelector('[data-copy-label]') || button;   // 아이콘 버튼(People)은 위에 뜨는 글자만 바꿈
+    const label = text.textContent;
     button.addEventListener('click', async () => {
       let ok = true;
       try { await navigator.clipboard.writeText(button.dataset.copy); } catch (e) { ok = copyOld(button.dataset.copy); }
-      button.textContent = ok ? 'Copied' : button.dataset.copy;   // 복사가 아예 안 되면 주소를 보여 줌
-      if (ok) setTimeout(() => { button.textContent = label; }, 2000);
+      text.textContent = ok ? 'Copied' : button.dataset.copy;   // 복사가 아예 안 되면 주소를 보여 줌
+      if (ok) setTimeout(() => { text.textContent = label; }, 2000);
     });
   });
 

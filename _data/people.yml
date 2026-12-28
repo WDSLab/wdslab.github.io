@@ -1,5 +1,6 @@
 # People 페이지 내용. 논문 수("주요 실적 보기")는 publications.json 에서 자동으로 센다.
 # name_en 은 논문 데이터의 저자 이름과 똑같이 적어야 실적이 연결된다.
+# 학생에게 넣을 수 있는 것(없으면 그 자리는 안 나옴): email, links(type 은 github · scholar, 교수 links 와 같은 모양), education("B.S. in Major · University" 목록)
 
 professor:
   name_ko: 심성현
@@ -32,20 +33,28 @@ professor:
   external:
     - period: 2026.10 – Present
       title: 산업통상부 M.AX 얼라이언스 · 데이터분과 분과위원
+      logo: motir.png
     - period: 2026.04 – Present
       title: 대통령직속 지방시대위원회 · 5극3특 초광역사업 총괄기획위원
+      logo: balance.png
     - period: 2026.02 – Present
       title: 대통령직속 국가인공지능전략위원회 · 지역자문단 영남권 리더
+      logo: naisc.png
     - period: 2026.02 – Present
       title: 대통령 직속 국가인공지능전략위원회 · 지역특별위원회 위원
+      logo: naisc.png
     - period: 2026.02 – Present
       title: 산업통상부 M.AX 얼라이언스 · 산업단지AX분과 분과위원
+      logo: motir.png
     - period: 2026.02 – Present
       title: 산업통상부 M.AX 얼라이언스 · 창원 MINI 얼라이언스 위원장
+      logo: motir.png
     - period: 2025.09 – 2026.02
       title: 대통령 직속 국가인공지능전략위원회 · 지역 TF 위원
+      logo: naisc.png
     - period: 2025.09 – Present
       title: 대통령 직속 국가인공지능전략위원회 · 자문위원
+      logo: naisc.png
   education:
     - period: Feb 2021
       title: Ph.D. in Industrial Engineering

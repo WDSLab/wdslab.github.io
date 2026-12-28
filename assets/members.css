@@ -22,6 +22,8 @@
 .pi-cv-count { display: none; margin-left: 6px; font-weight: 400; color: var(--muted); }
 .pi-timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .pi-timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
+.pi-timeline.has-logos li { grid-template-columns: 150px 28px 1fr; align-items: center; }
+.pi-timeline img { width: 28px; height: 26px; object-fit: contain; }   /* 기관 마크: 모양이 달라도 같은 칸 */
 .pi-timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .pi-timeline strong { display: block; font-weight: 600; color: var(--ink); }
 .pi-timeline span { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--muted); }
@@ -35,7 +37,21 @@
 .member-info h3 { font-size: var(--fs-head); font-weight: 800; }
 .member-info h3 span { display: block; margin-top: 2px; font-size: var(--fs-body); font-weight: 500; color: var(--muted); }
 .member-interests { margin-top: 14px; font-size: var(--fs-body); line-height: 1.6; color: var(--ink); }
-.member-since { margin-top: 4px; font-size: var(--fs-small); color: var(--muted); }
+.member-edu, .member-since { margin-top: 4px; font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
+.member-interests + .member-edu { margin-top: 10px; }
+/* 메일(누르면 주소 복사) · GitHub · Scholar: 글자 없이 작은 아이콘만 */
+.member-links { display: flex; margin: 10px 0 0 -7px; }   /* 누르는 칸 32px 의 안쪽 여백만큼 당겨 아이콘을 글 왼쪽 끝에 맞춤 */
+.member-links a, .member-links button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; transition: color .2s ease; }
+.member-links a:hover, .member-links button:hover { color: var(--navy); }
+.member-links .member-profile-icon { width: 18px; height: 18px; }
+.member-links .member-github-icon, .member-links .member-scholar-icon { width: 16px; height: 16px; }   /* 칸을 꽉 채운 그림이라 메일보다 조금 작게 → 보이는 폭이 셋 다 16px */
+@media (min-width: 861px) {   /* 이름은 사진 위 끝, 아이콘은 사진 아래 끝에 맞춤 */
+  .member-info:has(.member-links) { display: flex; flex-direction: column; min-height: 220px; }
+  .member-info:has(.member-links) h3 { margin-top: -4px; }
+  .member-info .member-links { margin-top: auto; margin-bottom: -7px; }
+}
+.member-links [data-copy-label] { position: absolute; bottom: 100%; left: 0; }
+.member-links [data-copy-label]:not(:empty) { padding: 2px 8px; border-radius: 999px; background: var(--navy); color: #fff; font-size: var(--fs-micro); white-space: nowrap; }
 .member-all { grid-column: 1 / -1; justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-small); color: var(--accent); cursor: pointer; }
 .member-all:hover { text-decoration: underline; }
 .member-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }   /* 논문은 한 줄 전체, 수상 둘은 나란히 */
@@ -87,6 +103,9 @@
   .pi-cv-count { display: inline; }
   .pi-cv-part .pi-timeline { margin-bottom: 16px; }
   .pi-timeline li { grid-template-columns: 1fr; gap: 2px; }
+  .pi-timeline.has-logos li { grid-template-columns: 28px 1fr; gap: 2px 12px; }
+  .pi-timeline.has-logos time { grid-column: 2; }
+  .pi-timeline.has-logos img { grid-column: 1; grid-row: 1 / 3; }
   .member-detail { grid-template-columns: 140px minmax(0, 1fr); gap: 20px 24px; align-items: start; min-height: 0; }
   .member-photo { width: 140px; height: 175px; }
   .member-info { align-self: center; }

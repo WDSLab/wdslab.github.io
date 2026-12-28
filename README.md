@@ -59,7 +59,7 @@ Shared parts:
 
 ## Current records
 
-- Homepage News: latest 5 of 92 (the rest on the News page)
+- Homepage News: latest 3 of 92 (the rest on the News page)
 - News archive: 92
 - Publications: 101
 - Projects: 46
