@@ -98,7 +98,7 @@ scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
 {%- assign pending = "" | split: "," -%}
 {%- assign remaining = "" | split: "," -%}
 {%- for paper in pubs -%}
-  {%- if paper.status == "In revision" or paper.status == "Submitted" -%}
+  {%- if paper.status == "In revision" or paper.status == "Submitted" or paper.status == "To be submitted" -%}
     {%- assign pending = pending | push: paper -%}
   {%- else -%}
     {%- assign remaining = remaining | push: paper -%}

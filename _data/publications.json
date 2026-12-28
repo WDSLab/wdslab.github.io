@@ -1,6 +1,47 @@
 [
   {
     "year": 2026,
+    "title": "Rewarding Structural Conformance of Reasoning using Process Mining",
+    "venue": "IEEE Transactions on Big Data",
+    "status": "Submitted",
+    "category": "International Journal",
+    "links": {},
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Explainable AI & Decision Support",
+    "authors": [
+      {
+        "name": "Yongjae Lee",
+        "lab": false,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Taekhyun Park",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [],
+        "corresponding_source": false
+      },
+      {
+        "name": "Hyerim Bae",
+        "lab": false,
+        "roles": [],
+        "corresponding_source": false
+      }
+    ],
+    "venue_id": "venue-051"
+  },
+  {
+    "year": 2026,
     "title": "Stabilization-First Management and Surgical Outcomes in Post-Infarction Ventricular Septal Rupture: A Retrospective Single-Center Study",
     "venue": "BMC Cardiovascular Disorders",
     "status": "Submitted",
@@ -369,8 +410,8 @@
   },
   {
     "year": 2026,
-    "title": "FEATHer: Fourier-Efficient Adaptive Temporal Hierarchy Forecaster for Time-Series Forecasting",
-    "venue": "Journal of Manufacturing Systems",
+    "title": "FEATHer: A Lightweight Multiscale Model for Long-Horizon Time Series Forecasting",
+    "venue": "Pattern Recognition",
     "status": "Submitted",
     "category": "International Journal",
     "links": {
@@ -419,7 +460,40 @@
         "corresponding_source": true
       }
     ],
-    "venue_id": "venue-005"
+    "venue_id": "venue-052"
+  },
+  {
+    "year": 2026,
+    "title": "ATOM: Adaptive time-series forecasting on microcontrollers for manufacturing systems",
+    "venue": "Engineering Applications of Artificial Intelligence",
+    "status": "To be submitted",
+    "category": "International Journal",
+    "links": {
+      "github": "https://github.com/WDSLab/ATOM"
+    },
+    "jcr_quartile": null,
+    "jcr_year": null,
+    "jcr_category": null,
+    "research_area": "Efficient & Edge AI",
+    "authors": [
+      {
+        "name": "Jaehoon Lee",
+        "lab": true,
+        "roles": [
+          "제1저자"
+        ],
+        "corresponding_source": false
+      },
+      {
+        "name": "Sunghyun Sim",
+        "lab": true,
+        "roles": [
+          "교신저자"
+        ],
+        "corresponding_source": true
+      }
+    ],
+    "venue_id": "venue-003"
   },
   {
     "year": 2026,

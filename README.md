@@ -57,7 +57,7 @@ Shared parts:
 
 - Homepage News: latest 5 of 92 (the rest on the News page)
 - News archive: 92
-- Publications: 99
+- Publications: 101
 - Projects: 46
 - People: 12
 
