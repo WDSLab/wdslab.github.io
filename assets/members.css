@@ -24,6 +24,7 @@
 .pi-timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
 .pi-timeline.has-logos li { grid-template-columns: 150px 28px 1fr; align-items: center; }
 .pi-timeline img { width: 28px; height: 26px; object-fit: contain; }   /* 기관 마크: 모양이 달라도 같은 칸 */
+.cv-icon { justify-self: center; width: 24px; height: 24px; fill: var(--navy); }
 .pi-timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .pi-timeline strong { display: block; font-weight: 600; color: var(--ink); }
 .pi-timeline span { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--muted); }
@@ -105,7 +106,7 @@
   .pi-timeline li { grid-template-columns: 1fr; gap: 2px; }
   .pi-timeline.has-logos li { grid-template-columns: 28px 1fr; gap: 2px 12px; }
   .pi-timeline.has-logos time { grid-column: 2; }
-  .pi-timeline.has-logos img { grid-column: 1; grid-row: 1 / 3; }
+  .pi-timeline.has-logos img, .cv-icon { grid-column: 1; grid-row: 1 / 3; }
   .member-detail { grid-template-columns: 140px minmax(0, 1fr); gap: 20px 24px; align-items: start; min-height: 0; }
   .member-photo { width: 140px; height: 175px; }
   .member-info { align-self: center; }

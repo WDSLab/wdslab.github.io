@@ -3,7 +3,7 @@ permalink: /people/
 layout: default
 title: People
 nav: people
-styles: [/assets/members.css?v=20261228-profile]
+styles: [/assets/members.css?v=20261228-cv]
 scripts: [/assets/members.js?v=20261228-dialog]
 ---
 {%- assign pi = site.data.people.professor -%}
@@ -26,11 +26,11 @@ scripts: [/assets/members.js?v=20261228-dialog]
 
 {%- comment -%} 이력 세 묶음: 늘 open 으로 두고, 좁은 화면(860px 이하)은 CSS 가 내용을 숨김 · 제목을 누르면 펼침 (members.css · members.js) — open 을 스크립트로 바꾸면 열 때 화면이 밀림 {%- endcomment -%}
 <div class="pi-cv">
-  <details class="pi-cv-part" open><summary><h3>Academic Appointments <span class="pi-cv-count">{{ pi.appointments.size }}</span></h3></summary><ul class="pi-timeline">
-    {%- for a in pi.appointments %}<li><time>{{ a.period }}</time><div><strong>{{ a.title }}</strong><span>{{ a.place }}</span></div></li>{% endfor -%}
+  <details class="pi-cv-part" open><summary><h3>Academic Appointments <span class="pi-cv-count">{{ pi.appointments.size }}</span></h3></summary><ul class="pi-timeline has-logos">
+    {%- for a in pi.appointments %}<li><time>{{ a.period }}</time>{% include cv-icon.html title=a.title %}<div><strong>{{ a.title }}</strong><span>{{ a.place }}</span></div></li>{% endfor -%}
   </ul></details>
-  <details class="pi-cv-part" open><summary><h3>Education <span class="pi-cv-count">{{ pi.education.size }}</span></h3></summary><ul class="pi-timeline">
-    {%- for e in pi.education %}<li><time>{{ e.period }}</time><div><strong>{{ e.title }}</strong><span>{{ e.place }}{% if e.dissertation %} · Dissertation: <i>{{ e.dissertation }}</i>{% endif %}{% if e.advisor %} · Advisor: {{ e.advisor }}{% endif %}</span></div></li>{% endfor -%}
+  <details class="pi-cv-part" open><summary><h3>Education <span class="pi-cv-count">{{ pi.education.size }}</span></h3></summary><ul class="pi-timeline has-logos">
+    {%- for e in pi.education %}<li><time>{{ e.period }}</time>{% include cv-icon.html title=e.title %}<div><strong>{{ e.title }}</strong><span>{{ e.place }}{% if e.dissertation %} · Dissertation: <i>{{ e.dissertation }}</i>{% endif %}{% if e.advisor %} · Advisor: {{ e.advisor }}{% endif %}</span></div></li>{% endfor -%}
   </ul></details>
   <details class="pi-cv-part pi-cv-wide" open><summary><h3>External Appointments <span class="pi-cv-count">{{ pi.external.size }}</span></h3></summary><ul class="pi-timeline has-logos">
     {%- for a in pi.external %}<li><time>{{ a.period }}</time><img src="{{ '/assets/partners/' | append: a.logo | relative_url }}" alt=""><div><strong>{{ a.title }}</strong></div></li>{% endfor -%}

@@ -149,7 +149,7 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .qa-item:hover > b { color: var(--accent); }
 .qa-item > span { color: var(--muted); font-size: var(--fs-body); }
 /* 논문 줄: 제목은 누르는 곳이 아님, Paper · Code 버튼만 (오른쪽 끝, 휴대폰은 아래) */
-.qa-list.papers .qa-item { grid-template-columns: minmax(0, 1fr) 140px; gap: 4px 32px; }
+.qa-list.papers .qa-item { grid-template-columns: minmax(0, 1fr) 160px; gap: 4px 32px; }
 .qa-list.papers .qa-item:hover { padding-left: 0; }
 /* 줄에 마우스를 올리면 제목만 제자리에서 살짝 커짐 (색 · 줄 높이는 그대로) */
 .qa-list.papers .qa-item > b { transform-origin: left center; transition: transform .3s ease; }
@@ -342,6 +342,7 @@ html.js:not(.view-2) [data-panel="2"], html.js.view-2 [data-panel="1"] { display
 /* 논문 링크 한 줄: Paper · Code · arXiv · SSRN (_includes/paper-links.html) */
 .paper-links { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-small); }
 .paper-links a { color: var(--muted); border-bottom: 1px solid var(--line); transition: color .2s ease, border-color .2s ease; }
+.paper-links svg { width: 14px; height: 14px; margin-right: 5px; fill: currentColor; vertical-align: -2px; }   /* Code 앞 GitHub 표시: 코드가 공개된 논문만 */
 .paper-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 /* 논문의 JCR 상위 %: 상자 없이 초록 글자 (_includes/jcr-badge.html) */
 .jcr-badge { margin-right: 8px; color: var(--highlight); font-weight: 600; white-space: nowrap; }

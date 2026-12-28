@@ -5,7 +5,7 @@
 {%- if paper_url or p.links.github or p.links.arxiv or p.links.ssrn -%}
 <span class="paper-links">
   {%- if paper_url %}<a href="{{ paper_url }}" rel="noopener noreferrer" target="_blank">Paper ↗</a>{% endif -%}
-  {%- if p.links.github %}<a href="{{ p.links.github }}" rel="noopener noreferrer" target="_blank">Code ↗</a>{% endif -%}
+  {%- if p.links.github %}<a href="{{ p.links.github }}" rel="noopener noreferrer" target="_blank">{% include profile-icon.html type="github" %}Code ↗</a>{% endif -%}
   {%- if p.links.arxiv %}<a href="{{ p.links.arxiv }}" rel="noopener noreferrer" target="_blank">arXiv ↗</a>{% endif -%}
   {%- if p.links.ssrn %}<a href="{{ p.links.ssrn }}" rel="noopener noreferrer" target="_blank">SSRN ↗</a>{% endif -%}
 </span>
