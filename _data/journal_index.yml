@@ -1,0 +1,21 @@
+# 학생 숫자(SCIE · Scopus · KCI)를 셀 때 쓰는 저널 목록. SCIE 는 IF 가 적힌 게재 논문, Scopus 는 IF 가 없고 아래 목록에 있는 게재 논문
+scopus:
+  - Annals of Intensive Care
+  - Applied Sciences
+  - ICIC Express Letters
+  - ICIC Express Letters Part B
+  - IEEE Access
+  - IEEE Transactions on Pattern Analysis and Machine Intelligence
+  - IEEE Transactions on Services Computing
+  - Information Processing & Management
+  - International Journal of Cooperative Information Systems
+  - International Journal of Industrial Ergonomics
+  - Journal of Forecasting
+  - Korean Circulation Journal
+  - Maritime Transport Research
+  - Ocean Engineering
+  - 'Transportation Research Part D: Transport and Environment'
+kci:
+  - Korean Circulation Journal
+  - Journal of Korean Society of Industrial and Systems Engineering
+  - The journal of Bigdata

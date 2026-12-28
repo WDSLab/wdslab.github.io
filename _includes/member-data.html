@@ -1,0 +1,31 @@
+{%- comment -%} 학생 한 명의 실적을 모음 (include.m = people.yml 의 한 사람). people.html 에서 씀.
+  결과: m_journals · m_confs(publications.json) · m_awards(news.yml 의 수상 소식) · m_scie · m_scopus · m_kci
+  m_top · m_second = 대표 논문 두 편: 게재 · 발표된 것 중 제1저자 먼저, 그 안에서 국제 저널 → 국내 저널 → 학회 순, 같으면 먼저 나오는 것 {%- endcomment -%}
+{%- assign m_journals = "" | split: "" -%}{%- assign m_confs = "" | split: "" -%}{%- assign m_awards = "" | split: "" -%}
+{%- assign m_scie = 0 -%}{%- assign m_scopus = 0 -%}{%- assign m_kci = 0 -%}{%- assign m_top = nil -%}{%- assign best = 9 -%}{%- assign m_second = nil -%}{%- assign next_best = 9 -%}
+{%- for p in site.data.publications -%}
+  {%- assign mine = false -%}{%- assign first = false -%}
+  {%- for a in p.authors -%}
+    {%- assign n = a.member_name | default: a.name -%}
+    {%- if n == include.m.name_en -%}{%- assign mine = true -%}{%- if a.roles contains "제1저자" -%}{%- assign first = true -%}{%- endif -%}{%- endif -%}
+  {%- endfor -%}
+  {%- unless mine -%}{%- continue -%}{%- endunless -%}
+  {%- assign rank = 9 -%}
+  {%- if p.category contains "Journal" -%}
+    {%- assign m_journals = m_journals | push: p -%}
+    {%- if p.status == "Published" -%}
+      {%- if p.if_as_listed_on_original -%}{%- assign m_scie = m_scie | plus: 1 -%}
+      {%- elsif site.data.journal_index.scopus contains p.venue -%}{%- assign m_scopus = m_scopus | plus: 1 -%}{%- endif -%}
+      {%- if site.data.journal_index.kci contains p.venue -%}{%- assign m_kci = m_kci | plus: 1 -%}{%- endif -%}
+      {%- if p.category == "International Journal" -%}{%- assign rank = 1 -%}{%- else -%}{%- assign rank = 2 -%}{%- endif -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign m_confs = m_confs | push: p -%}{%- assign rank = 3 -%}
+  {%- endif -%}
+  {%- unless first or rank == 9 -%}{%- assign rank = rank | plus: 3 -%}{%- endunless -%}
+  {%- if rank < best -%}{%- assign m_second = m_top -%}{%- assign next_best = best -%}{%- assign m_top = p -%}{%- assign best = rank -%}
+  {%- elsif rank < next_best -%}{%- assign m_second = p -%}{%- assign next_best = rank -%}{%- endif -%}
+{%- endfor -%}
+{%- for x in site.data.news -%}
+  {%- if x.text contains include.m.name_ko -%}{%- if x.category == "AWARDS" or x.text contains "수상" -%}{%- assign m_awards = m_awards | push: x -%}{%- endif -%}{%- endif -%}
+{%- endfor -%}

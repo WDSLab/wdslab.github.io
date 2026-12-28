@@ -29,28 +29,31 @@
     if (n && counts[tab.dataset.filter] !== undefined) n.textContent = counts[tab.dataset.filter];
   });
 
-  // 달력 카드 넘기기: ▼ 다음 장이 위에서 내려오며 나타나고 지금 장은 아래로 사라짐 (▲ 는 반대). 한 번에 하나만 움직임, 0.5초
+  // 달력 카드 넘기기: ▼ 아래에 비치던 다음 장이 올라오고 지금 장은 위로 올라가 연해짐 (▲ 는 반대). 2초
   const stack = document.querySelector('.tl-stack');
   if (stack) {
     const cards = [...stack.querySelectorAll('.tl-card')];
     const countEl = document.querySelector('.tl-count b');
     let cur = Math.max(0, cards.findIndex((c) => c.classList.contains('is-active')));
-    let timer = 0;
-    const show = (k, rev) => {
-      const next = (k + cards.length) % cards.length;
-      if (!cards.length || next === cur) return;
-      stack.classList.toggle('rev', rev);
-      const old = cards[cur];
-      cards.forEach((c) => c.classList.remove('is-leaving'));
-      old.classList.remove('is-active'); old.classList.add('is-leaving');
-      clearTimeout(timer); timer = setTimeout(() => old.classList.remove('is-leaving'), 520);
-      cards[next].classList.add('is-active');
-      cur = next;
+    // --d = 지금 장에서 몇 번째 뒤인지 (끝과 처음은 이어짐: 마지막 장은 첫 장의 -1)
+    const place = () => cards.forEach((c, i) => {
+      let d = (i - cur + cards.length) % cards.length;
+      if (d > cards.length / 2) d -= cards.length;
+      c.style.setProperty('--d', d);
+      c.classList.toggle('is-active', d === 0);
+      c.classList.toggle('is-near', Math.abs(d) === 1);
+      if (d) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden');
+    });
+    const show = (k) => {
+      if (cards.length < 2) return;
+      cur = (k + cards.length) % cards.length;
+      place();
       if (countEl) countEl.textContent = String(cur + 1);
     };
+    place();
     let lastTouch = 0;   // 직접 넘긴 직후엔 잠시 쉰다
-    document.querySelector('.tl-btn.prev')?.addEventListener('click', () => { lastTouch = Date.now(); show(cur - 1, true); });
-    document.querySelector('.tl-btn.next')?.addEventListener('click', () => { lastTouch = Date.now(); show(cur + 1, false); });
+    document.querySelector('.tl-btn.prev')?.addEventListener('click', () => { lastTouch = Date.now(); show(cur - 1); });
+    document.querySelector('.tl-btn.next')?.addEventListener('click', () => { lastTouch = Date.now(); show(cur + 1); });
     // 4초마다 저절로 다음 장 (사용자 요청). 마우스를 올리거나 누르는 동안, 화면 밖이거나 탭이 숨겨졌을 때, 움직임 줄이기 설정이면 멈춤 — 홈 넘김 줄과 같은 규칙
     const wrap = stack.closest('.tl-wrap') || stack;
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -62,7 +65,7 @@
       new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0.5 }).observe(wrap);
       setInterval(() => {
         if (hovered || !visible || document.hidden || Date.now() - lastTouch < 6000) return;
-        show(cur + 1, false);
+        show(cur + 1);
       }, 4000);
     }
   }

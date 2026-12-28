@@ -1,0 +1,22 @@
+{%- comment -%} 학생 전체 실적 창 (member-data.html 다음에 씀, include.m = 학생, include.id = 창 이름). 여닫기는 members.js {%- endcomment -%}
+<dialog class="member-dialog" id="{{ include.id }}" aria-label="{{ include.m.name_en }}">
+<div class="member-dialog-head"><h3>{{ include.m.name_ko }} <span>{{ include.m.name_en }}</span></h3><button type="button" class="member-dialog-close" aria-label="Close" data-close>×</button></div>
+<div class="member-dialog-body" tabindex="-1">
+{% include member-metrics.html %}
+{%- assign kinds = "Journal Papers,Conferences" | split: "," -%}
+{%- for kind in kinds -%}
+  {%- if forloop.first -%}{%- assign papers = m_journals -%}{%- else -%}{%- assign papers = m_confs -%}{%- endif -%}
+  {%- if papers.size > 0 -%}
+  <h4>{{ kind }} <span>{{ papers.size }}</span></h4><ul>
+    {%- for p in papers %}<li><time>{{ p.year }}</time><div><b>{{ p.title | escape }}</b><p>{{ p.venue | escape }}{% if p.category contains "Journal" %} · {{ p.status }}{% endif %}
+      {%- for a in p.authors %}{% assign n = a.member_name | default: a.name %}{% if n == include.m.name_en %}{% if a.roles contains "제1저자" %} · First author{% endif %}{% if a.roles contains "교신저자" %} · Corresponding author{% endif %}{% endif %}{% endfor -%}
+    </p>{% include paper-links.html paper=p %}</div></li>{% endfor -%}
+  </ul>
+  {%- endif -%}
+{%- endfor -%}
+{%- if m_awards.size > 0 -%}
+  <h4>Awards <span>{{ m_awards.size }}</span></h4><ul>
+    {%- for x in m_awards %}<li><time>{{ x.date | append: "" | slice: 0, 4 }}</time><div><b>{{ x.award[include.m.name_ko] | default: x.award | default: x.text | escape }}</b><p>{{ x.date }}</p></div></li>{% endfor -%}
+  </ul>
+{%- endif -%}
+</div></dialog>

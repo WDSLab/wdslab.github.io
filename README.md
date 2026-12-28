@@ -14,9 +14,11 @@ Most updates only touch one file in `_data/`. The homepage and other pages read 
 | `_data/publications.json` | Publications, authors, links, IF / Top % | Publications, Home (Selected Papers), People (counts), dashboard |
 | `_data/publication_metrics.json` | IF and Top % used by the publication dashboard | Publications dashboard |
 | `_data/people.yml` | Professor profile and members by group | People |
+| `_data/journal_index.yml` | Journals counted as Scopus / KCI | People (counts) |
+| `_data/partners.yml` | Logo (or short name) of each project funder | Projects |
 | `_data/research.yml` | Research areas and their selected publications | Home (Research Areas) |
 | `_data/projects.yml` | Research projects | Projects |
-| `_data/systems.yml` | Services (entries with `image` appear on Home) | Services, Home |
+| `_data/systems.yml` | Services (entries with `image` appear on Home; `area` picks the tab on Services) | Services, Home |
 | `_data/navigation.yml` | Top menu | All pages |
 
 Rules:
@@ -24,6 +26,8 @@ Rules:
 - Each News item has at most one `News article` link. Selected Papers do not use News article buttons.
 - Selected Papers on Home are the publications marked `"selected": true`, shown by `selected_order` (highest JCR rank first).
 - A member's `name_en` in `people.yml` must match the author name in `publications.json`; the paper count on People is counted from it.
+- News items about awards have a short award name in `award`, shown on People. If members on one item won different awards, write one per member (`name_ko: award`).
+- `since` in `people.yml` is the month the member joined; keep the quotes (`'2026.10'`).
 - Paper titles in `research.yml` must match `publications.json` exactly (two papers differ only in letter case).
 - `anchor` in `publications.json` keeps an older link address for a paper; do not change it, because News and other pages link to it.
 - New photos go in `assets/gallery/` or `assets/members/`; other images, styles and scripts go in `assets/`.
@@ -49,7 +53,7 @@ Shared parts:
 - `_layouts/default.html` — common page frame (menu, footer, styles, scripts)
 - `_includes/` — repeated pieces such as publication records, news items, platform cards and the Research tabs
 - `assets/site.css` — site styles (colors, fonts, header, footer); `members.css`, `projects.css`, `services.css`, `publications.css`, `gallery.css` — page styles
-- `assets/site.js` — mobile menu, list search/filter/pages, sliding rows; `assets/home.js` — homepage opening scene
+- `assets/site.js` — mobile menu, list search/filter/pages, sliding rows, rotating event photos (Home News, News); `assets/home.js` — homepage opening scene
 - `assets/impact-dashboard.js`, `assets/members.js`, `assets/gallery.js` — publication dashboard, member records, photo gallery
 - `_pages/publications.json`, `_pages/publication_metrics.json`, `_pages/gallery.json` — publish `_data/` as `/publications.json`, `/publication_metrics.json` and `/assets/gallery.json` for the scripts above; do not edit them
 

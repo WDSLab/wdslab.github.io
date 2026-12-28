@@ -1,5 +1,21 @@
 /* News 페이지 (소식 목록 + 사진 기록). 색·모서리는 site.css 변수만 쓴다. 사진 카드는 gallery.js 가 만든다. */
 
+/* 맨 위 최근 행사: 저절로 넘어가는 사진(3분의 2) + 그 행사의 글. 글은 한 칸에 겹쳐 두고 지금 것만 보임 */
+.news-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: center; margin: 16px 0 40px; }
+.news-top .news-photo { aspect-ratio: 16 / 10; min-height: 0; }
+.news-top-texts { display: grid; align-items: center; }
+.news-top-text { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity var(--turn), visibility 0s linear 2s; }
+.news-top-text.is-on { visibility: visible; opacity: 1; transition: opacity var(--turn); }
+.news-top-text time { font-size: var(--fs-small); color: var(--muted); }
+.news-top-text h3 { margin-top: 6px; font-size: var(--fs-head); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
+.news-top-text p { margin-top: 12px; font-size: var(--fs-body); line-height: 1.7; }
+@media (max-width: 860px) {
+  .news-top { grid-template-columns: 1fr; gap: 14px; margin: 8px 0 28px; }
+  .news-top-texts { align-items: start; }
+  .news-top-text h3 { margin-top: 2px; font-size: var(--fs-item); }
+  .news-top-text p { display: none; }   /* 휴대폰은 날짜와 행사 이름만 */
+}
+
 /* 검색 줄 (Projects · Publications 와 같은 모양) */
 
 /* 소식 종류 · 연도 고르기: 글자만, 고른 것은 남색 밑줄 (Projects 탭과 같은 모양) */
@@ -7,18 +23,18 @@
 /* 소식 목록: 날짜 | 내용. 10개씩 페이지 나누기(site.js), 연도 제목은 쪽 안의 구분선 */
 .news-archive { margin-top: 20px; border-top: 1px solid var(--line); }
 .news-year[hidden] { display: none; }
-.news-year h3 { padding: 28px 0 10px; border-bottom: 1px solid var(--navy); font-size: 20px; font-variant-numeric: tabular-nums; }
-.news-original-item { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.news-year h3 { padding: 28px 0 10px; border-bottom: 1px solid var(--navy); font-size: var(--fs-head); font-variant-numeric: tabular-nums; }
+.news-original-item { display: grid; grid-template-columns: 104px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
 .news-original-item[hidden] { display: none; }
-.news-original-item time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.news-original-item time { font-size: var(--fs-small); line-height: 26px; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* 종류는 글자로 넣지 않고 표시만 (members.js 가 소식 글자를 읽기 때문) */
-.news-original-item time::after { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.news-original-item time::after { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--muted); }
 .news-original-item[data-category="PUBLICATIONS"] time::after { content: 'Publications'; }
 .news-original-item[data-category="CONFERENCE"] time::after { content: 'Conference'; }
 .news-original-item[data-category="AWARDS"] time::after { content: 'Awards'; }
 .news-original-item[data-category="NEW MEMBERS"] time::after { content: 'New Members'; }
 .news-original-item[data-category="LAB NEWS"] time::after { content: 'Lab News'; }
-.news-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 13.5px; }
+.news-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: var(--fs-small); }
 .news-links a { color: var(--muted); border-bottom: 1px solid var(--line); transition: color .2s ease, border-color .2s ease; }
 .news-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
@@ -29,12 +45,12 @@
 .gallery-cover { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 0; background: var(--bg2); overflow: hidden; cursor: zoom-in; }
 .gallery-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .gallery-cover:hover img { transform: scale(1.03); }
-.gallery-cover-empty { display: grid; place-items: center; color: var(--muted); font-size: 14px; cursor: default; }
-.gallery-cover-count { position: absolute; right: 10px; bottom: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(9,34,61,.75); color: #fff; font-size: 12.5px; }
+.gallery-cover-empty { display: grid; place-items: center; color: var(--muted); font-size: var(--fs-small); cursor: default; }
+.gallery-cover-count { position: absolute; right: 10px; bottom: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(9,34,61,.75); color: #fff; font-size: var(--fs-micro); }
 .gallery-card-body { padding: 16px 18px 20px; }
-.gallery-card-meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.gallery-card h3 { margin-top: 4px; font-size: 16.5px; }
-.gallery-description { margin-top: 6px; font-size: 14px; color: var(--ink); }
+.gallery-card-meta { font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.gallery-card h3 { margin-top: 4px; font-size: var(--fs-item); }
+.gallery-description { margin-top: 6px; font-size: var(--fs-small); color: var(--ink); }
 
 /* 사진 크게 보기 */
 /* 사진 창: People 실적 창(members.css .member-dialog)과 같은 모양 — 흰 상자, 제목 줄 + 둥근 ×, 같은 그림자·어두운 바탕. 열림 효과는 site.css 의 dialog 공통 */
@@ -42,7 +58,7 @@
 .gallery-lightbox[open] { display: flex; flex-direction: column; }
 .gallery-lightbox::backdrop { background: rgba(9,34,61,.45); }
 .gallery-lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
-.gallery-lightbox-caption { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.gallery-lightbox-caption { margin: 0; font-size: var(--fs-item); font-weight: 600; color: var(--ink); }
 .gallery-lightbox-close { flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); font: inherit; font-size: 20px; line-height: 1; color: var(--navy); cursor: pointer; }
 .gallery-lightbox-close:hover { border-color: var(--navy); }
 .gallery-lightbox-frame { position: relative; background: var(--bg2); }

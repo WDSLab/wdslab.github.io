@@ -61,50 +61,61 @@ groups:
     members:
       - name_ko: 이재훈
         name_en: Jaehoon Lee
+        since: '2022.03'
         photo: assets/members/lee-jaehoon.webp
         interests: Industrial Data Science; Time-series Forecasting
       - name_ko: 주슬기
         name_en: Seulgi Ju
+        since: '2025.09'
         photo: assets/members/ju-seulgi.webp
         interests: Industrial Data Science
       - name_ko: 민근홍
         name_en: Geunhong Min
+        since: '2026.09'
         photo: assets/members/min-geunhong.webp
         interests: Industrial Data Science
   - title: Integrated M.S.–Ph.D.
     members:
       - name_ko: 김영휘
         name_en: Younghwi Kim
+        since: '2023.09'
         photo: assets/members/kim-younghwi.webp
         interests: XAI; Time-series Forecasting; Spatiotemporal AI
       - name_ko: 이승우
         name_en: Seungwoo Lee
+        since: '2023.09'
         photo: assets/members/lee-seungwoo.webp
         interests: Large Language Models; Spatiotemporal AI
   - title: M.S.
     members:
       - name_ko: 김두현
         name_en: Doohyun Kim
+        since: '2024.06'
         photo: assets/members/kim-doohyun.webp
         interests: Industrial Data Science; Lightweight AI
       - name_ko: 김남기
         name_en: Namgi Kim
+        since: '2025.09'
         photo: assets/members/kim-namgi.webp
         interests: Industrial AI
       - name_ko: 강준규
         name_en: Jungyu Kang
+        since: '2025.11'
         photo: assets/members/kang-jungyu.jpg
         interests: Computer Vision
       - name_ko: 강다현
         name_en: Dahyun Kang
+        since: '2024.03'
         photo: assets/members/kang-dahyun.webp
         interests: Industrial Data Science
       - name_ko: 박민수
         name_en: Minsoo Park
+        since: '2026.09'
         photo: assets/members/park-minsoo.webp?v=20261013
         interests: Super-resolution; Anomaly Detection
   - title: Staff
     members:
       - name_ko: 황조은
         name_en: Joeun Hwang
+        since: '2025.03'
         photo: assets/members/hwang-joeun.webp

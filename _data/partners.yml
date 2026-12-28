@@ -16,3 +16,13 @@
 "정보통신기획평가원": { file: iitp.png }
 "해양수산과학기술진흥원": { file: kimst.png }
 "사이버로지텍": { file: cyberlogitec.png }
+"삼성중공업": { file: shi.png }
+"부산항만공사": { file: bpa.png }
+"부산테크노파크": { file: btp.png }
+"부산교육청": { file: pen.png }
+"강원특별자치도교육청": { file: gwe.png }
+# 로고 파일이 아직 없는 기관: 약자 글자
+"한국지능정보사회진흥원": { abbr: NIA }
+"한국예탁결제원": { abbr: KSD }
+"중소기업기술정보진흥원": { abbr: TIPA }
+"부산정보산업진흥원": { abbr: BIPA }

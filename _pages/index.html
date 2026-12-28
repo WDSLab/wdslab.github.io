@@ -3,7 +3,7 @@ permalink: /
 layout: default
 title: Home
 nav: home
-scripts: [/assets/home.js?v=20261023-newsnav]
+scripts: [/assets/home.js?v=20261228-photo]
 ---
 {% assign pubs = site.data.publications %}
 <div class="hero-pin" id="hero-pin">
@@ -84,9 +84,9 @@ scripts: [/assets/home.js?v=20261023-newsnav]
   <div class="shell">
     <div class="section-head home-head"><div><h2>News</h2></div><a class="more" href="{{ '/news/' | relative_url }}">View all →</a></div>
     <div class="news-grid">
-{%- comment -%} 왼쪽: 최근 소식 5건 (나머지는 "전체 →"). 오른쪽: 사진 기록의 행사별 대표 사진이 천천히 저절로 넘어감, ‹ › 단추로 직접 넘길 수도 (home.js) {%- endcomment -%}
+{%- comment -%} 왼쪽: 최근 소식 3건 (나머지는 "전체 →"). 오른쪽: 사진 기록의 행사별 대표 사진이 천천히 저절로 넘어감, ‹ › 단추로 직접 넘길 수도 (site.js) {%- endcomment -%}
 <ul class="news-list">
-  {% for n in site.data.news limit: 5 %}
+  {% for n in site.data.news limit: 3 %}
   <li><time>{{ n.date }}</time><span>{{ n.text | escape }}</span></li>
   {% endfor %}
 </ul>
@@ -101,7 +101,7 @@ scripts: [/assets/home.js?v=20261023-newsnav]
   </div>
 </section>
 
-{%- comment -%} 협력 기관(_data/cooperations.yml): 로고가 왼쪽으로 천천히 한 바퀴씩 흘러간다(CSS 애니메이션, 40초에 한 바퀴, 마우스를 올려도 계속 감). 같은 줄을 두 번 이어 붙여 끊김 없이 돈다. 움직임 줄이기 설정이면 멈추고 옆으로 넘겨 봄 {%- endcomment -%}
+{%- comment -%} 협력 기관(_data/cooperations.yml): 로고가 왼쪽으로 천천히 한 바퀴씩 흘러간다(CSS 애니메이션, 55초에 한 바퀴, 마우스를 올려도 계속 감). 같은 줄을 두 번 이어 붙여 끊김 없이 돈다. 움직임 줄이기 설정이면 멈추고 옆으로 넘겨 봄 {%- endcomment -%}
 <section class="section coop-section" id="cooperations" aria-label="Cooperations">
   <div class="shell">
     <div class="marquee coop">

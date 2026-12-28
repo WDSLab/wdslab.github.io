@@ -1,0 +1,22 @@
+{%- comment -%} 제목 띠 + 제목 아래 탭 2개 (People · Publications · News). 구역에는 data-panel="1" / "2" 를 붙인다.
+title: 제목, first · second: 탭 이름, hash: 둘째 탭 주소, match: 둘째 탭을 열어야 하는 주소(정규식).
+그리기 전에 바로 실행해 첫째 화면이 잠깐 비치지 않게 한다. 새로 고침 때 자리 유지는 site.js · default.html 의 탭 주소 목록 {%- endcomment -%}
+<section class="pagehero has-tabs"><div class="shell"><h1>{{ include.title }}</h1>
+<div class="tabs" role="tablist" aria-label="{{ include.title }}"><button type="button" role="tab" data-view="1" aria-selected="true">{{ include.first }}</button><button type="button" role="tab" data-view="2" aria-selected="false">{{ include.second }}</button></div>
+<script>(function () {
+  var tabs = document.querySelectorAll('[data-view]'), second = /{{ include.match }}/;
+  function show(view) {
+    document.documentElement.classList.toggle('view-2', view === '2');
+    tabs.forEach(function (tab) { tab.setAttribute('aria-selected', String(tab.dataset.view === view)); });
+    document.querySelectorAll('[data-panel="' + view + '"] > .shell').forEach(function (shell) { if (shell.getBoundingClientRect().top < innerHeight * 0.88) shell.classList.add('is-in'); });   // 지금 보이는 구역만 바로, 아래 구역은 내려갈 때 떠오름(site.js)
+    window.dispatchEvent(new Event('resize'));   // 숨어 있던 목록의 높이 받침을 다시 잼
+  }
+  function fromHash() { show(second.test(location.hash) ? '2' : '1'); }
+  tabs.forEach(function (tab) { tab.addEventListener('click', function () {
+    history.replaceState(null, '', tab.dataset.view === '2' ? '{{ include.hash }}' : location.pathname + location.search);
+    show(tab.dataset.view);
+  }); });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();</script>
+</div></section>

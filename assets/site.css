@@ -9,9 +9,19 @@
   --ink: #1F2933;       /* 본문 글자 */
   --muted: #6B7280;     /* 날짜·부제 */
   --line: #E2E6EB;      /* 테두리·구분선 */
+  /* 글씨 크기는 아래 여섯 개만 쓴다 (첫 화면 · 페이지 제목 48 · 큰 숫자 72 · 기호 단추는 예외) */
+  --fs-title: 32px;     /* 구역 제목 */
+  --fs-head: 24px;      /* 이름 · 과제명 · 서비스명처럼 크게 보일 항목 */
+  --fs-item: 18px;      /* 목록 · 카드의 항목 제목 */
+  --fs-body: 16px;      /* 본문 */
+  --fs-small: 14px;     /* 날짜 · 기관 · 링크 */
+  --fs-micro: 12px;     /* 그래프 눈금 · 이름표 */
+  --turn: 2s cubic-bezier(.65,0,.35,1);   /* 저절로 넘어가는 것 전부 같은 속도 (4초마다 한 장, 2초 동안). 간격은 site.js · projects.js · index.html data-auto */
   --shell: 1120px;
   --radius: 14px;       /* 카드·사진·버튼 모서리 */
 }
+
+@media (max-width: 860px) { :root { --fs-title: 26px; --fs-head: 20px; --fs-item: 17px; } }
 
 * { box-sizing: border-box; }
 html { scrollbar-gutter: stable; }   /* 부드러운 스크롤은 CSS 로 걸지 않음 — 걸면 새로 고침 때 이전 위치로 돌아가는 것까지 미끄러지듯 움직임 (같은 페이지 안 링크는 site.js 가 부드럽게). 스크롤바 자리를 늘 비워 둬서, 창이 열려 스크롤을 막아도 화면이 옆으로 밀리지 않음 */
@@ -19,7 +29,8 @@ html:has(dialog[open]) { overflow: hidden; }           /* 창(실적 보기·사
 body {
   margin: 0;
   font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
-  font-size: 16px;
+  font-size: var(--fs-body);
+  word-break: keep-all; overflow-wrap: break-word;   /* 한글이 낱말 중간에서 안 끊기게 */
   line-height: 1.65;
   color: var(--ink);
   background: var(--bg);
@@ -33,8 +44,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { margin: 0; line-height: 1.25; color: var(--navy); letter-spacing: -0.02em; }
-h2 { font-size: 28px; font-weight: 700; }
-h3 { font-size: 17px; font-weight: 700; }
+h2 { font-size: var(--fs-title); font-weight: 700; }
+h3 { font-size: var(--fs-item); font-weight: 700; }
 p { margin: 0; }
 html { overflow-anchor: none; }   /* 브라우저 스크롤 앵커링 끔: 쪽을 바꿔 목록 내용이 바뀌면 보이던 요소를 붙잡느라 스크롤이 수백 px 튀고(News 3→2 쪽에서 +791px), 그 뒤 제목까지 반대로 굴러가 보였음. 자리는 전부 미리 잡아 두므로 앵커링이 필요 없다 */
 .shell { max-width: var(--shell); margin: 0 auto; padding: 0 24px; }
@@ -48,7 +59,7 @@ html { overflow-anchor: none; }   /* 브라우저 스크롤 앵커링 끔: 쪽�
 .brand img { width: auto; height: 40px; }   /* 연구실 공식 로고 (48px 그림을 40px 로 — 사용자 요청) */
 .brand .logo-light { display: none; }      /* 흰 로고는 홈 첫 화면 위에서만 */
 .nav { display: flex; gap: 28px; }
-.nav a { color: var(--ink); font-size: 15px; padding: 20px 0; border-bottom: 2px solid transparent; transition: color .3s ease, border-color .3s ease; }
+.nav a { color: var(--ink); font-size: var(--fs-body); padding: 20px 0; border-bottom: 2px solid transparent; transition: color .3s ease, border-color .3s ease; }
 .nav a:hover { color: var(--navy); text-decoration: none; }
 .nav a.active { color: var(--navy); font-weight: 700; border-bottom-color: var(--navy); }
 .hamburger { display: none; font: inherit; font-size: 22px; background: none; border: 0; color: var(--navy); cursor: pointer; transition: color .3s ease; }
@@ -65,7 +76,7 @@ html { overflow-anchor: none; }   /* 브라우저 스크롤 앵커링 끔: 쪽�
 .menu-open .home:not(.hero-passed) .hamburger { background: rgba(255,255,255,.15); }   /* ☰ 눌린 느낌 (menu-open 은 html 에 붙음) */
 
 /* 버튼 */
-.btn { display: inline-block; padding: 11px 22px; border-radius: var(--radius); font-size: 15px; font-weight: 500; border: 1px solid var(--navy); background: var(--navy); color: #fff; }
+.btn { display: inline-block; padding: 11px 22px; border-radius: var(--radius); font-size: var(--fs-small); font-weight: 500; border: 1px solid var(--navy); background: var(--navy); color: #fff; }
 .btn:hover { background: var(--accent); border-color: var(--accent); text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--navy); }
 .btn.ghost:hover { background: var(--bg2); color: var(--navy); border-color: var(--navy); }
@@ -73,7 +84,7 @@ html { overflow-anchor: none; }   /* 브라우저 스크롤 앵커링 끔: 쪽�
 .hero .btn.ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; }
 
 /* 구간 공통 */
-.section { padding: 72px 0; }
+.section { padding: 88px 0; }
 /* 창(모달) 공통 열림 효과: 0.3초 동안 살짝 아래(12px)에서 떠오르며 나타나고 바탕도 같이 어두워짐 (People 실적 창 · 사진 창). 움직임 줄이기 설정이면 없음 */
 @keyframes dialog-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
@@ -88,15 +99,18 @@ html.js main .section > .shell { opacity: 0; transform: translateY(22px); transi
 html.js main .section > .shell.is-in { opacity: 1; transform: none; }
 html.js.reveal-init main .section > .shell { transition: none; }
 @media (prefers-reduced-motion: reduce) { html.js main .section > .shell { opacity: 1; transform: none; transition: none; } }
-.section.alt { background: var(--bg2); }
+/* 회색 구간: 흰 구간과 만나는 위·아래 24px 만 서서히 이어짐 (푸터와 만나는 아래쪽은 회색 그대로) */
+.section.alt { background: linear-gradient(var(--bg), var(--bg2) 24px); }
+.section.alt:has(+ .section:not(.alt)) { background: linear-gradient(var(--bg), var(--bg2) 24px, var(--bg2) calc(100% - 24px), var(--bg)); }
+.pagehero:has(+ .section.alt) { border-bottom-color: transparent; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
 .section-head p { color: var(--muted); margin-top: 6px; }
 
 /* 하위 페이지 머리 (People · Research · Publications · News · Join) */
 .pagehero { padding: 32px 0; border-bottom: 1px solid var(--line); }   /* 글자 위·아래 눈에 보이는 여백이 같게(45px). 띠 높이 125px 는 Services --svc-top 과 맞물림 */
 .pagehero h1 { font-size: 48px; font-weight: 800; letter-spacing: -0.035em; }
-.pagehero p { margin-top: 10px; font-size: 16px; color: var(--muted); }
-.more { font-size: 15px; white-space: nowrap; }
+.pagehero p { margin-top: 10px; font-size: var(--fs-body); color: var(--muted); }
+.more { font-size: var(--fs-body); white-space: nowrap; }
 
 /* 첫 화면: 화면에 잠시 고정되고, 스크롤에 맞춰 점 ? 가 커지며 터졌다가 ! 로 모인다 (home.js) */
 .hero-pin { height: 300vh; }
@@ -119,7 +133,6 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .qa-row { display: block; }
 .qa { scroll-margin-top: 64px; } /* 머리글 높이만큼 띄워서 멈춤 */
 
-.qa h2, .home-head h2 { font-size: 32px; } /* 홈 구간 제목은 전부 32px */
 .qa h2 + .qa-list { margin-top: 28px; } /* 설명 줄 없이 제목 바로 아래 목록 */
 .qa-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .qa-list > li { border-bottom: 1px solid var(--line); }
@@ -127,11 +140,22 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .qa-item:hover { padding-left: 8px; }   /* 마우스를 올리면 줄이 살짝 밀림 */
 .qa-item > b { font-weight: 600; color: var(--navy); }
 .qa-item:hover > b { color: var(--accent); }
-.qa-item > span { color: var(--muted); font-size: 15px; }
-.qa-list.papers .qa-item { grid-template-columns: 1fr; gap: 4px; }
-.qa-list.papers .paper-links { margin-top: 2px; font-size: 13.5px; }
+.qa-item > span { color: var(--muted); font-size: var(--fs-body); }
+/* 논문 줄: 제목은 누르는 곳이 아님, Paper · Code 버튼만 (오른쪽 끝, 휴대폰은 아래) */
+.qa-list.papers .qa-item { grid-template-columns: minmax(0, 1fr) 140px; gap: 4px 32px; }
+.qa-list.papers .qa-item:hover { padding-left: 0; }
+/* 줄에 마우스를 올리면 제목만 제자리에서 살짝 커짐 (색 · 줄 높이는 그대로) */
+.qa-list.papers .qa-item > b { transform-origin: left center; transition: transform .3s ease; }
+.qa-list.papers .qa-item:hover > b { color: var(--navy); }
+@media (hover: hover) and (min-width: 861px) { .qa-list.papers .qa-item:hover > b { transform: scale(1.03); } }
+.qa-list.papers .paper-links { grid-column: 2; grid-row: 1 / 3; align-self: center; align-content: center; }
+/* 첫 논문만 크게, 나머지는 한 줄씩 작게 */
+.qa-list.papers li:first-child .qa-item { row-gap: 12px; padding: 32px 0; }
+.qa-list.papers li:first-child b { max-width: 860px; font-size: var(--fs-head); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+.qa-list.papers li:first-child span { font-size: var(--fs-body); }
 @media (max-width: 860px) {
-  .qa-item { grid-template-columns: 1fr; gap: 4px; }
+  .qa-item, .qa-list.papers .qa-item { grid-template-columns: 1fr; gap: 4px; }
+  .qa-list.papers .paper-links { grid-column: 1; grid-row: auto; margin-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav.open, .nav-backdrop, .menu-open .nav-backdrop { transition: none; } .hero-pin { height: auto; } .hero { position: relative; top: 0; height: auto; padding: 80px 0 72px; } .hero-final, .hero-campus { display: none; } }
@@ -161,25 +185,25 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .area-card { flex: none; width: calc((100% - 16px) / 3); scroll-snap-align: start; position: relative; }
 .area-card.is-center { z-index: 1; }
 .areas-rail .area-card:not(.is-center), .services-rail .system:not(.is-center) { cursor: pointer; }   /* 양옆 카드는 누르면 넘어감 */
-.area-inner { border-radius: var(--radius); overflow: hidden; background: var(--navy) center / cover no-repeat; opacity: .45; transform: scale(.88); transition: opacity 1s cubic-bezier(.65,0,.35,1), transform 1s cubic-bezier(.65,0,.35,1); will-change: transform, opacity; backface-visibility: hidden; }   /* 그래픽 층으로 올려 넘길 때 다시 그리지 않게. 전환은 site.js 넘김(1초, 같은 곡선)과 맞춤 — 다르면 카드가 움직이기 전에 밝기부터 바뀜 */
+.area-inner { border-radius: var(--radius); overflow: hidden; background: var(--navy) center / cover no-repeat; opacity: .45; transform: scale(.88); transition: opacity var(--turn), transform var(--turn), scale .4s ease; will-change: transform, opacity; backface-visibility: hidden; }   /* 그래픽 층으로 올려 넘길 때 다시 그리지 않게. 전환은 site.js 넘김(1초, 같은 곡선)과 맞춤 — 다르면 카드가 움직이기 전에 밝기부터 바뀜 */
 .area-card.is-center .area-inner { opacity: 1; transform: scale(1.04); }   /* 가운데는 크게, 양옆은 작고 연하게 — 살짝 겹쳐 보임 */
 .rail.no-transition .area-inner { transition: none; }   /* 복사본 구간 → 진짜 구간 순간 이동 때 (site.js wrapAround) */
 .area-card .qa-item { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px; height: 300px; padding: 20px 22px 22px; color: #fff; background: rgba(0,0,0,.52); transition: background .4s ease; }
 .area-card .qa-item:hover { padding-left: 22px; background: rgba(0,0,0,.4); }
-.area-card .qa-item > b { font-size: 18px; line-height: 1.3; color: #fff; }
+.area-card .qa-item > b { font-size: var(--fs-item); line-height: 1.3; color: #fff; }
 .area-card .qa-item:hover > b { color: #fff; }
-.area-card .qa-item > span { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.84); }
-@media (max-width: 860px) { .area-card { width: 100%; } .area-inner, .area-card.is-center .area-inner { transform: none; will-change: auto; } .area-card .qa-item { height: 240px; padding: 18px 18px 18px; } .area-card .qa-item > b { font-size: 17px; } }
+.area-card .qa-item > span { font-size: var(--fs-small); line-height: 1.5; color: rgba(255,255,255,.84); }
+@media (max-width: 860px) { .area-card { width: 100%; } .area-inner, .area-card.is-center .area-inner { transform: none; will-change: auto; } .area-card .qa-item { height: 240px; padding: 18px 18px 18px; } .area-card .qa-item > b { font-size: var(--fs-item); } }
 
 /* 주요 논문 창: People 실적 창과 같은 모양 */
 
 
 .area { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--bg); color: inherit; display: block; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .area:hover { border-color: var(--navy); text-decoration: none; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(9,34,61,.08); }
-.area .num { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; transition: color .2s ease; }
+.area .num { font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; transition: color .2s ease; }
 .area:hover .num { color: var(--accent); font-weight: 700; }
 .area h3 { margin-top: 10px; }
-.area p { margin-top: 10px; font-size: 14.5px; color: var(--ink); }
+.area p { margin-top: 10px; font-size: var(--fs-small); color: var(--ink); }
 
 /* 시스템: 멈춘 줄, 좌우 화살표로 넘김 (손가락으로 밀어도 됨) */
 /* 화살표: 줄 양옆 바깥 여백에 꺾쇠만 (동그라미 바탕 없음). 높이는 카드 가운데(--arrow-top). 여백이 없는 좁은 화면에선 줄 좌우를 띄워 그 자리에 둠 */
@@ -206,20 +230,22 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .services-rail { padding: 24px 4px; margin: -24px -4px; gap: 8px; }
 .services-rail .system { width: calc((100% - 16px) / 3); }
 .system.is-center { z-index: 1; }
-.system-inner { display: block; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--navy); opacity: .45; transform: scale(.88); transition: opacity 1s cubic-bezier(.65,0,.35,1), transform 1s cubic-bezier(.65,0,.35,1); will-change: transform, opacity; backface-visibility: hidden; }
+.system-inner { display: block; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--navy); opacity: .45; transform: scale(.88); transition: opacity var(--turn), transform var(--turn), scale .4s ease; will-change: transform, opacity; backface-visibility: hidden; }
 /* 이름·설명은 캡처 화면 위에 (검은 반투명 덮개 + 흰 글자 — Research Areas 카드와 같은 식, 사용자 요청) */
 .system-inner::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.42); transition: background .4s ease; }
 .system:hover .system-inner::after { background: rgba(0,0,0,.3); }
 .system h3, .system p { position: absolute; left: 20px; right: 20px; z-index: 1; color: #fff; }
-.system h3 { bottom: 40px; margin: 0; font-size: 18px; }
-.system p { bottom: 18px; margin: 0; font-size: 14px; color: rgba(255,255,255,.84); }
+.system h3 { bottom: 40px; margin: 0; font-size: var(--fs-item); }
+.system p { bottom: 18px; margin: 0; font-size: var(--fs-small); color: rgba(255,255,255,.84); }
 
 .system.is-center .system-inner { opacity: 1; transform: scale(1.04); }
+/* 마우스를 올린 카드만 3% 더 커짐. transform 은 넘김이 쓰므로 scale 속성으로 따로 */
+@media (hover: hover) and (min-width: 861px) { .area-card:hover .area-inner, .services-rail .system:hover .system-inner { scale: 1.03; } }
 .rail.no-transition .system-inner { transition: none; }
 .system:hover { text-decoration: none; }
 .system .shot { display: block; overflow: hidden; background: var(--navy); height: 300px; }   /* Research Areas 카드와 같은 높이. 테두리·둥근 모서리는 .system-inner 가 */
 .system img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s ease; }
-.shot-text { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.shot-text { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #fff; font-weight: 700; font-size: var(--fs-item); letter-spacing: -0.01em; }
 .shot-text b { font-size: 34px; font-weight: 400; margin-bottom: 8px; opacity: .8; }
 .system:hover img { transform: scale(1.03); }
 
@@ -227,24 +253,24 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .paper-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .paper-list li { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .paper-list .year { color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.paper-list h3 { font-size: 16.5px; font-weight: 600; }
+.paper-list h3 { font-size: var(--fs-item); font-weight: 600; }
 .paper-list h3 a { color: var(--navy); background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s ease, color .2s ease; }
 .paper-list h3 a:hover { color: var(--accent); text-decoration: none; background-size: 100% 1px; }
-.paper-list .meta { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+.paper-list .meta { margin-top: 6px; font-size: var(--fs-small); color: var(--muted); }
 .paper-list .meta b { font-weight: 500; color: var(--ink); }
-.paper-list .links { margin-top: 8px; font-size: 13.5px; }
+.paper-list .links { margin-top: 8px; font-size: var(--fs-small); }
 .paper-list .links a { color: var(--muted); margin-right: 16px; padding-bottom: 1px; border-bottom: 1px solid var(--line); transition: color .2s ease, border-color .2s ease; }
 .paper-list .links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
 /* 최근 소식 + 사진 */
 .news-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
 .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.news-list li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.news-list time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.news-list li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
+.news-list time { font-size: var(--fs-small); line-height: 26px; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* 왼쪽 최근 소식 5건, 오른쪽은 사진 기록이 천천히 저절로 넘어가는 사진 칸 (home.js) — 목록 높이에 맞춤 */
-.news-grid { grid-template-columns: 1.15fr 1fr; align-items: stretch; }
-.news-photo { position: relative; min-height: 320px; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--navy); }
-.news-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s ease; }
+.news-grid { grid-template-columns: 1fr 1.5fr; align-items: stretch; }
+.news-photo { position: relative; min-height: 420px; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--navy); }
+.news-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--turn); }
 .news-photo img.is-hidden { opacity: 0; }
 /* News 사진 넘김 단추: 사진 왼쪽·오른쪽 가운데에 꺾쇠만 (.rail-btn 과 같은 모양). 밝은 사진에서도 보이게 그림자 */
 .nav-btn { position: absolute; top: calc(50% - 20px); z-index: 2; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: .85; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); transition: opacity .2s ease; }
@@ -253,19 +279,28 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .nav-btn.next::before { transform: translate(-70%, -50%) rotate(45deg); }     /* › */
 .nav-btn:hover { opacity: 1; }
 .nav-btn.prev { left: 4px; } .nav-btn.next { right: 4px; }
-.news-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 32px 16px 14px; font-size: 13.5px; color: #fff; background: linear-gradient(transparent, rgba(9,34,61,.85)); }
+.news-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 32px 16px 14px; font-size: var(--fs-small); color: #fff; background: linear-gradient(transparent, rgba(9,34,61,.85)); }
 /* 목록 페이지 넘기기 (site.js 가 만듦) */
 #records { scroll-margin-top: 88px; } /* 페이지를 넘기면 목록 맨 위로 — 머리글에 가리지 않게 */
 /* 종류 탭 (Projects · Publications · News 공통, 고르기·쪽 나누기는 site.js) */
 .tabs { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 20px 0 8px; }
-.tabs button { padding: 8px 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tabs button { padding: 8px 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--muted); cursor: pointer; }
 .tabs button span { margin-left: 4px; font-weight: 400; }
 .tabs button:hover { color: var(--navy); }
 .tabs button[aria-selected="true"] { border-bottom-color: var(--navy); color: var(--navy); }
-@media (max-width: 860px) { .tabs { gap: 0 18px; } .tabs button { font-size: 15px; } }
+@media (max-width: 860px) { .tabs { gap: 0 18px; } .tabs button { font-size: var(--fs-small); } }
+/* 제목 아래 탭 (_includes/page-head.html): 고른 쪽 구역만 보임. 밑줄이 제목 띠의 아래 선에 겹침 (위 메뉴와 같은 모양) */
+.pagehero.has-tabs { padding-bottom: 0; }
+.pagehero.has-tabs .tabs { width: fit-content; margin: 16px 0 -1px; border-top: 1px solid var(--line); }   /* 제목과 탭 사이 연한 선: 탭 글자 폭만큼만 */
+.pagehero.has-tabs .tabs button { padding: 10px 0 12px; }
+html.js:not(.view-2) [data-panel="2"], html.js.view-2 [data-panel="1"] { display: none; }
+/* 탭 바로 아래 구역은 위 여백을 줄임 (탭과 내용이 멀어 보이지 않게) */
+.has-tabs + .section, [data-panel="1"] + [data-panel="2"] { padding-top: 36px; }
+[data-panel] > .shell > .tabs:first-child { margin-top: 0; }
+@media (max-width: 860px) { .has-tabs + .section, [data-panel="1"] + [data-panel="2"] { padding-top: 28px; } }
 
 .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 28px; }
-.pager button { min-width: 38px; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; transition: border-color .2s ease; }
+.pager button { min-width: 38px; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: inherit; font-size: var(--fs-small); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; transition: border-color .2s ease; }
 .pager button:hover:not(:disabled) { border-color: var(--navy); }
 .pager button.is-current { background: var(--navy); border-color: var(--navy); color: #fff; }
 .pager button:disabled { opacity: .35; cursor: default; }
@@ -276,36 +311,35 @@ html.js.reveal-init main .section > .shell { transition: none; }
 
 /* Contact: 왼쪽 안내 문장 + 항목 3줄(이름표 | 내용), 오른쪽 지도 */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: stretch; }
-.contact-lead { margin: 0 0 28px; font-size: 19px; line-height: 1.6; color: var(--navy); }
+.contact-lead { margin: 0 0 28px; font-size: var(--fs-item); line-height: 1.6; color: var(--navy); }
 .contact-list { margin: 0; border-top: 1px solid var(--line); }
 .contact-list > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.contact-list dt { font-size: 15px; font-weight: 600; color: var(--navy); }
-.contact-list dd { margin: 0; font-size: 16px; color: var(--ink); }
-.contact-list small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--muted); }
-.contact-mail { font-size: 20px; font-weight: 700; color: var(--navy); }
-.contact-copy { margin-left: 10px; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; vertical-align: 3px; transition: border-color .2s ease, color .2s ease; }
+.contact-list dt { font-size: var(--fs-body); font-weight: 600; color: var(--navy); }
+.contact-list dd { margin: 0; font-size: var(--fs-body); color: var(--ink); }
+.contact-list small { display: block; margin-top: 4px; font-size: var(--fs-small); line-height: 1.55; color: var(--muted); }
+.contact-mail { font-size: var(--fs-item); font-weight: 700; color: var(--navy); }
+.contact-copy { margin-left: 10px; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: inherit; font-size: var(--fs-small); color: var(--muted); cursor: pointer; vertical-align: 3px; transition: border-color .2s ease, color .2s ease; }
 .contact-copy:hover { border-color: var(--navy); color: var(--navy); }
 .contact-map { width: 100%; height: 100%; min-height: 380px; border: 0; border-radius: var(--radius); background: var(--line); }
 @media (max-width: 860px) {
   .contact-grid { grid-template-columns: 1fr; gap: 32px; }
-  .contact-lead { font-size: 17px; }
   .contact-list > div { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
   .contact-map { height: 300px; min-height: 0; }
 }
 
-/* 논문 링크 한 줄: Paper · Code · arXiv · SSRN (_includes/paper-links.html, members.js 가 같은 모양으로 씀) */
-.paper-links { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; }
+/* 논문 링크 한 줄: Paper · Code · arXiv · SSRN (_includes/paper-links.html) */
+.paper-links { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-small); }
 .paper-links a { color: var(--muted); border-bottom: 1px solid var(--line); transition: color .2s ease, border-color .2s ease; }
 .paper-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 /* 논문의 JCR 상위 %: 상자 없이 초록 글자 (_includes/jcr-badge.html) */
 .jcr-badge { margin-right: 8px; color: var(--highlight); font-weight: 600; white-space: nowrap; }
 
 /* 바닥글 */
-.footer { background: var(--navy); color: rgba(255,255,255,.7); font-size: 14px; }
+.footer { background: var(--navy); color: rgba(255,255,255,.7); font-size: var(--fs-small); }
 .footer a { color: rgba(255,255,255,.85); }
 .footer a:hover { color: #fff; text-decoration: none; }
 /* 푸터는 모든 페이지에서 한 줄로 납작하게 (PC 약 108px) — Services 의 고정 푸터와 같은 크기로 통일 (사용자 결정 2026-10-23) */
-.footer b { display: inline; margin: 0 8px 0 0; font-size: 13px; font-weight: 600; color: #fff; }
+.footer b { display: inline; margin: 0 8px 0 0; font-size: var(--fs-small); font-weight: 600; color: #fff; }
 .footer-top { display: flex; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 12px; }
 .footer-logo { display: inline-flex; }
 .footer-logo img { width: auto; height: 40px; }   /* 어두운 바탕용 흰 글자 로고 */
@@ -314,20 +348,20 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .footer-contact span { color: rgba(255,255,255,.85); }   /* 메일 주소: 링크 없이 글자만 (예전 링크 색 그대로) */
 /* 슬로건: 로고 옆에 세로 선을 두고 두 줄로 (큰 줄 + 흐린 줄). 로고 높이 안에 들어가 푸터 높이는 그대로 */
 .footer-slogan { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.2); line-height: 1.35; }
-.footer-slogan b { display: block; margin: 0; font-size: 15px; letter-spacing: -0.01em; }
-.footer-slogan p { margin: 1px 0 0; font-size: 12.5px; color: rgba(255,255,255,.6); }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 9px; padding-bottom: 11px; border-top: 1px solid rgba(255,255,255,.15); font-size: 12.5px; color: rgba(255,255,255,.5); }
+.footer-slogan b { display: block; margin: 0; font-size: var(--fs-body); letter-spacing: -0.01em; }
+.footer-slogan p { margin: 1px 0 0; font-size: var(--fs-micro); color: rgba(255,255,255,.6); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 9px; padding-bottom: 11px; border-top: 1px solid rgba(255,255,255,.15); font-size: var(--fs-micro); color: rgba(255,255,255,.5); }
 
-/* 협력 기관 로고 띠(홈 맨 아래): 두 줄을 이어 붙인 트랙이 왼쪽으로 절반(한 줄 길이)만큼 40초에 걸쳐 움직여 끊김 없이 돈다. 양 끝은 흐리게. 마우스를 올려도 계속 간다(사용자 결정). 제목 없이 News 아래(맨 끝) */
+/* 협력 기관 로고 띠(홈 맨 아래): 두 줄을 이어 붙인 트랙이 왼쪽으로 절반(한 줄 길이)만큼 55초에 걸쳐 움직여 끊김 없이 돈다. 양 끝은 흐리게. 마우스를 올려도 계속 간다(사용자 결정). 제목 없이 News 아래(맨 끝) */
 .coop-section { padding: 48px 0 56px; }   /* 회색 News 구간 다음 흰 띠 */
 html.js main .coop-section > .shell { opacity: 1; transform: none; transition: none; }   /* 로고 띠는 스크롤 등장 효과 없음 — 이미 움직이는 띠가 또 올라오면 이질감 (사용자 지적) */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: coop-move 40s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: coop-move 55s linear infinite; }
 @keyframes coop-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .coop-row { display: flex; align-items: center; gap: 56px; margin: 0; padding: 0 28px; list-style: none; }
 .coop-item { display: flex; align-items: center; justify-content: center; height: 56px; flex: none; }
 .coop-item img { display: block; height: 36px; width: auto; }
-.coop-item span { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--navy); white-space: nowrap; }   /* 로고 파일이 없는 기관은 이름 글자로 */
+.coop-item span { font-size: var(--fs-item); font-weight: 600; letter-spacing: -0.01em; color: var(--navy); white-space: nowrap; }   /* 로고 파일이 없는 기관은 이름 글자로 */
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .reel-track { animation: none; }
@@ -360,5 +394,5 @@ html.js main .coop-section > .shell { opacity: 1; transform: none; transition: n
   .menu-open { overflow: hidden; }   /* 메뉴가 열린 동안 뒤 페이지는 스크롤 안 됨 (body 까지 막으면 머리글 고정이 풀려 같이 밀려 올라감) */
   .hamburger { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; transition: background .2s ease; }
   .menu-open .hamburger { background: var(--bg2); }   /* 눌린 느낌 */
-  .section { padding: 48px 0; }
+  .section { padding: 56px 0; }
 }

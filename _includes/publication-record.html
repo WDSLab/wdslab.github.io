@@ -16,5 +16,5 @@
 <p class="pub-meta">{% include jcr-badge.html paper=p %}<b>{{ p.venue | escape }}</b> · {{ p.category }} · {{ p.status }}
   {%- if p.if_as_listed_on_original %} · IF {{ p.if_as_listed_on_original }}{% endif -%}
 </p>
-<p class="pub-links">{% if p.research_area %}<span class="pub-area">{{ p.research_area | escape }}</span>{% endif %}{% include paper-links.html paper=p %}</p>
+{% capture links %}{% include paper-links.html paper=p %}{% endcapture %}{% assign links = links | strip %}{% if links != "" %}<p class="pub-links">{{ links }}</p>{% endif %}
 </div></article>

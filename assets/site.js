@@ -33,7 +33,7 @@ window.wdsScrollTo = (top) => {
   let saved = 0;
   try { saved = Number(sessionStorage.getItem(key)) || 0; } catch (e) { saved = 0; }
   const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
-  if (!reload || !saved || location.hash) return;
+  if (!reload || !saved || (location.hash && !/^#(members|photos|all-papers)$/.test(location.hash))) return;   // 페이지 탭 주소(page-head.html)는 자리 이동이 아님
   let touched = false;
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((type) => window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
   // 두 번째부터는 처음에 페이지가 짧아 끝까지 못 갔을 때만 (내용이 늘며 브라우저가 맞춘 위치는 그대로 둠)
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       focusCenter?.(target);                                           // 가운데 강조는 목표 자리 기준으로 지금 바로 (움직임과 함께 한 번만)
       if (reduceMotion) { rail.scrollLeft = target; wrapAround(); target = null; return; }
       rail.style.scrollSnapType = 'none';                              // 움직이는 동안은 칸 맞춤을 잠시 끔
-      const start = performance.now(), D = 1000;   // 한 장 넘어가는 시간 (6초·1.4초는 느리다는 지적 → 4초·1초)
+      const start = performance.now(), D = 2000;   // 한 장 넘어가는 시간 — site.css --turn 과 같게 (사용자 요청 2초)
       const tick = (now) => {
         const t = Math.min(1, (now - start) / D);
         rail.scrollLeft = from + (target - from) * (moving ? easeOut(t) : ease(t));   // 움직이는 중에 또 누르면 멈칫하지 않게 바로 이어서
@@ -390,4 +390,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const professorProfile = document.querySelector('#professor-profile');
   if (professorProfile && window.location.hash === '#professor-profile') professorProfile.open = true;
+});
+
+/* 최근 소식 사진 칸 (홈 News, News 페이지 맨 위): 사진 기록의 행사별 대표 사진을 4초마다 하나씩, 겹쳐 흐려지며(0.8초) 넘긴다. 끝나면 처음부터. ‹ › 단추로 직접 넘길 수도 있다(누르면 6초간 자동은 쉼).
+   마우스를 올리면 멈추고, 화면 밖이거나 탭이 숨겨졌을 때도 멈춘다. 움직임 줄이기 설정이면 저절로는 안 넘기고 단추만 된다. News 페이지는 옆의 날짜·행사 이름·설명(.news-top-text)도 사진과 함께 바뀐다. */
+document.addEventListener('DOMContentLoaded', () => {
+  const figure = document.querySelector('.news-photo');
+  const data = document.getElementById('news-photos');
+  if (!figure || !data) return;
+  const photos = JSON.parse(data.textContent);
+  if (photos.length < 2) { figure.querySelector('.news-nav')?.remove(); return; }
+  const caption = figure.querySelector('figcaption');
+  const texts = figure.parentElement.querySelectorAll('.news-top-text');
+  const front = figure.querySelector('img');
+  const back = front.cloneNode();           // 다음 사진을 뒤에 미리 깔아 두고, 앞 사진을 흐리게 해서 넘김
+  back.classList.add('is-hidden');
+  figure.insertBefore(back, front);
+  let index = 0, shown = front, hidden = back, hovered = false, visible = false, lastUser = -6000;
+  figure.addEventListener('mouseenter', () => { hovered = true; });
+  figure.addEventListener('mouseleave', () => { hovered = false; });
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(figure);
+  const go = (dir) => {
+    index = (index + dir + photos.length) % photos.length;
+    const p = photos[index], turn = index;
+    const next = new Image();
+    next.onload = () => {
+      if (turn !== index) return;   // 빨리 여러 번 누르면 마지막 것만
+      hidden.src = p.src; hidden.alt = p.caption;
+      hidden.classList.remove('is-hidden'); shown.classList.add('is-hidden');
+      [shown, hidden] = [hidden, shown];
+      if (caption) caption.textContent = p.caption;
+      texts.forEach((t, i) => t.classList.toggle('is-on', i === index));
+    };
+    next.src = p.src;
+  };
+  figure.querySelector('.news-nav')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.nav-btn'); if (!b) return;
+    lastUser = performance.now(); go(b.classList.contains('next') ? 1 : -1);
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => {
+    if (hovered || !visible || document.hidden || performance.now() - lastUser < 6000) return;
+    go(1);
+  }, 4000);
 });

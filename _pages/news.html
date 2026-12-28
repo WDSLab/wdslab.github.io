@@ -3,13 +3,26 @@ permalink: /news/
 layout: default
 title: News
 nav: news
-styles: [/assets/gallery.css?v=20261201-card-stretch]
+styles: [/assets/gallery.css?v=20261228-turn2s]
 scripts: [/assets/gallery.js?v=20261202-gallery-data]
 ---
-<section class="pagehero"><div class="shell"><h1>News</h1></div></section>
+{% include page-head.html title="News" first="News" second="Photo Archive" hash="#photos" match="^#(photos|gallery)$" %}
 
-<section class="section alt"><div class="shell">
-<div class="section-head"><h2>News</h2><a class="more" href="#gallery">Photo Archive ↓</a></div>
+<section class="section alt" data-panel="1"><div class="shell">
+{%- comment -%} 맨 위: 사진이 있는 최근 행사 8개가 저절로 넘어감, ‹ › 로 직접 넘길 수도 (site.js, 홈 News 와 같은 것). 글은 8개를 한 칸에 겹쳐 두어 넘겨도 아래 목록이 안 밀림 {%- endcomment -%}
+{%- assign events = site.data.gallery | where_exp: "g", "g.photos.size > 0" | slice: 0, 8 -%}
+<div class="news-top">
+  <figure class="news-photo">
+    <img src="{{ events[0].photos[0] | prepend: '/' | relative_url }}" alt="{{ events[0].date }} · {{ events[0].title | escape }}">
+    <div class="news-nav"><button type="button" class="nav-btn prev" aria-label="Previous photo"></button><button type="button" class="nav-btn next" aria-label="Next photo"></button></div>
+    <script type="application/json" id="news-photos">[{% for g in events %}{"src":{{ g.photos[0] | prepend: '/' | relative_url | jsonify }},"caption":{{ g.date | append: " · " | append: g.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+  </figure>
+  <div class="news-top-texts">
+    {%- for g in events %}
+    <div class="news-top-text{% if forloop.first %} is-on{% endif %}"><time>{{ g.date }}</time><h3>{{ g.title | escape }}</h3><p>{{ g.description | escape }}</p></div>
+    {%- endfor %}
+  </div>
+</div>
 {%- assign news = site.data.news -%}
 {%- assign years = news | group_by_exp: "n", "n.date | slice: 0, 4" -%}
 {%- comment -%} 종류 탭 (Publications 와 같은 모양, 처음엔 All). 검색 칸은 없음 (2026-10-23 사용자 결정) {%- endcomment -%}
@@ -32,8 +45,7 @@ scripts: [/assets/gallery.js?v=20261202-gallery-data]
 {% include pager.html pages=pages %}
 </div></section>
 
-<section class="section" id="gallery"><div class="shell">
-<h2>Photo Archive</h2>
+<section class="section alt" id="gallery" data-panel="2"><div class="shell">
 {%- comment -%} 사진 기록도 검색·종류 단추 없이 9장씩 쪽으로만 (사용자 결정). 카드(첫 9장)·페이지 단추는 gallery.js 와 같은 모양으로 빌드 때 미리 그림 {%- endcomment -%}
 {%- assign gallery = site.data.gallery -%}
 <script type="application/json" id="gallery-records">{{ gallery | jsonify | replace: '<', '\u003c' }}</script>

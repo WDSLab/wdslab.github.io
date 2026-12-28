@@ -3,13 +3,13 @@ permalink: /publications/
 layout: default
 title: Publications
 nav: publications
-styles: [/assets/publications.css?v=20261205-month]
+styles: [/assets/publications.css?v=20261228-type]
 scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
 ---
 {%- assign pubs = site.data.publications -%}
-<section class="pagehero"><div class="shell"><h1>Publications</h1></div></section>
+{% include page-head.html title="Publications" first="Research Output" second="Papers" hash="#all-papers" match="^#(all-papers|all-publications|paper-.*)$" %}
 
-<section class="section alt" id="publication-statistics"><div class="shell">
+<section class="section alt" id="publication-statistics" data-panel="1"><div class="shell">
 {%- comment -%} 윗줄 숫자·JCR 개수는 impact-dashboard.js 와 같은 기준으로 빌드 때 미리 계산해 둔다 (스크립트가 돌아도 글자가 안 바뀌어 화면이 안 움직임) {%- endcomment -%}
 {%- assign journals = pubs | where: "category", "International Journal" -%}
 {%- assign published = journals | where: "status", "Published" -%}
@@ -46,16 +46,12 @@ scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
   {%- capture mean_if -%}{{ mean_whole }}.{{ mean_frac }}{%- endcapture -%}
 {%- else -%}{%- assign mean_if = "—" -%}{%- endif -%}
 {%- assign manuscripts = published.size | plus: revisions.size | plus: submitted.size -%}
-<div class="section-head"><h2>Research Output</h2><a class="more" href="#all-publications">All Publications ↓</a></div>
 <div class="kpis">
-  <div><strong id="impact-total-records">{{ pubs.size }}</strong><span>Total records</span></div>
-  <div><strong id="impact-published">{{ published.size }}</strong><span>Journal papers</span></div>
-  <div><strong id="impact-scie">{{ scie }}</strong><span>SCIE</span></div>
-  <div><strong id="impact-mean">{{ mean_if }}</strong><span>Mean IF</span></div>
-  <div><strong id="impact-q1">{{ q1 }}</strong><span>JCR Q1</span></div>
+  <div><strong id="impact-total-records">{{ pubs.size }}</strong><span>Publications</span></div>
+  <div><strong id="impact-scie">{{ scie }}</strong><span>SCIE papers</span></div>
   <div><strong id="impact-top">{{ top10 }}</strong><span>JCR top 10%</span></div>
 </div>
-<p class="quartiles">JCR quartiles · Q1 <b id="impact-q1-count">{{ q1 }}</b> · Q2 <b id="impact-q2-count">{{ q2 }}</b> · Q3 <b id="impact-q3-count">{{ q3 }}</b> · Q4 <b id="impact-q4-count">{{ q4 }}</b></p>
+<p class="quartiles">Journal papers <b id="impact-published">{{ published.size }}</b> · Mean IF <b id="impact-mean">{{ mean_if }}</b> · JCR Q1 <b id="impact-q1-count">{{ q1 }}</b> · Q2 <b id="impact-q2-count">{{ q2 }}</b> · Q3 <b id="impact-q3-count">{{ q3 }}</b> · Q4 <b id="impact-q4-count">{{ q4 }}</b></p>
 
 <div class="charts">
   <div class="chart-box"><h3>Journal papers by year</h3><div class="year-chart" id="impact-year-chart"></div></div>
@@ -67,7 +63,7 @@ scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
 </div>
 </div></section>
 
-<section class="section" id="all-publications"><div class="shell">
+<section class="section alt" id="all-publications" data-panel="2"><div class="shell">
 {%- comment -%} 제목 줄 오른쪽 끝에 분야 고르기 (위 그래프와는 따로, 아래 종류 탭과 함께 걸림 — site.js #area). 분야 순서는 _data/research.yml {%- endcomment %}
 <div class="list-head">
 <h2>All Publications</h2>
@@ -90,7 +86,6 @@ scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
   <button type="button" role="tab" data-filter="International Conference" aria-selected="false">International Conference <span>{{ n_ic }}</span></button>
   <button type="button" role="tab" data-filter="Domestic Conference" aria-selected="false">Domestic Conference <span>{{ n_dc }}</span></button>
 </div>
-<p class="legend">Bold names: lab members</p>
 {%- comment -%} 첫 페이지 밖 논문은 처음부터 hidden, 페이지 단추도 미리 그려 둔다 — site.js 는 같은 모양을 다시 그릴 뿐 (스크립트 전후 길이가 같아야 화면·스크롤바가 안 움직임) {%- endcomment -%}
 {%- assign page_size = 7 -%}
 {%- assign pages = pubs.size | plus: page_size | minus: 1 | divided_by: page_size -%}

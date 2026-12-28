@@ -1,14 +1,14 @@
-/* People 페이지 (새 디자인). 색·모서리는 site.css 변수만 쓴다. 학생 카드의 숫자·실적 목록은 members.js 가 붙인다. */
+/* People 페이지 (새 디자인). 색·모서리는 site.css 변수만 쓴다. 학생 카드의 숫자·실적은 빌드 때 _includes/member-data.html 이 센다. */
 
 /* 교수 */
 .pi { display: grid; grid-template-columns: 180px 1fr; gap: 40px; align-items: start; }
 .pi-photo { width: 180px; height: 220px; object-fit: cover; object-position: center top; border-radius: var(--radius); background: var(--bg2); }
-.pi-main small { font-size: 14px; color: var(--muted); }
-.pi-main h2 { margin-top: 4px; font-size: 32px; font-weight: 800; }
-.pi-main h2 span { margin-left: 6px; font-size: 20px; font-weight: 500; color: var(--muted); }
-.pi-interests { margin-top: 14px; font-size: 15px; color: var(--ink); max-width: 720px; }
+.pi-main small { font-size: var(--fs-small); color: var(--muted); }
+.pi-main h2 { margin-top: 4px; font-size: var(--fs-title); font-weight: 800; }
+.pi-main h2 span { margin-left: 6px; font-size: var(--fs-item); font-weight: 500; color: var(--muted); }
+.pi-interests { margin-top: 14px; font-size: var(--fs-body); color: var(--ink); max-width: 720px; }
 .pi-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.pi-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--navy); font-size: 14px; font-weight: 500; transition: border-color .2s ease; }
+.pi-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--navy); font-size: var(--fs-small); font-weight: 500; transition: border-color .2s ease; }
 .pi-links a:hover { border-color: var(--navy); text-decoration: none; }
 .member-profile-icon { width: 15px; height: 15px; flex: none; fill: currentColor; }
 
@@ -21,49 +21,57 @@
 .pi-cv-part summary::-webkit-details-marker { display: none; }
 .pi-cv-count { display: none; margin-left: 6px; font-weight: 400; color: var(--muted); }
 .pi-timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.pi-timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.pi-timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
 .pi-timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .pi-timeline strong { display: block; font-weight: 600; color: var(--ink); }
-.pi-timeline span { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+.pi-timeline span { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--muted); }
 
-/* 학생 · 직원 */
+/* 학생 · 직원: 한 줄에 한 명, 얇은 선으로 나눔. 큰 사진 · 이름과 관심 분야 · 대표 논문 · 수상 둘씩 (첫 논문만 크게) */
 .group-title { margin-bottom: 24px; }
-.member-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.member-detail { display: grid; grid-template-columns: 104px 1fr; gap: 20px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
-.member-photo { width: 104px; height: 128px; object-fit: cover; object-position: center top; border-radius: 10px; background: var(--bg2); }
+.member-grid { border-top: 1px solid var(--line); }
+.member-detail { display: grid; grid-template-columns: 176px 200px minmax(0, 1fr); gap: 32px; align-items: center; min-height: 337px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.member-photo { width: 176px; height: 220px; object-fit: cover; object-position: center top; border-radius: var(--radius); background: var(--bg2); }
 .member-info { min-width: 0; }
-.member-info small { font-size: 13px; color: var(--muted); }
-.member-info h3 { margin-top: 2px; font-size: 19px; }
-.member-info h3 span { margin-left: 4px; font-size: 14px; font-weight: 500; color: var(--muted); }
-.member-interests { margin-top: 8px; min-height: 3.3em; font-size: 14px; line-height: 1.65; color: var(--ink); }   /* 관심 분야가 1줄인 사람도 2줄 자리를 잡아, 아래 숫자 줄 높이가 카드마다 같음 */
+.member-info h3 { font-size: var(--fs-head); font-weight: 800; }
+.member-info h3 span { display: block; margin-top: 2px; font-size: var(--fs-body); font-weight: 500; color: var(--muted); }
+.member-interests { margin-top: 14px; font-size: var(--fs-body); line-height: 1.6; color: var(--ink); }
+.member-since { margin-top: 4px; font-size: var(--fs-small); color: var(--muted); }
+.member-all { grid-column: 1 / -1; justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-small); color: var(--accent); cursor: pointer; }
+.member-all:hover { text-decoration: underline; }
+.member-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }   /* 논문은 한 줄 전체, 수상 둘은 나란히 */
+.member-picks p { grid-column: 1 / -1; }
+.member-picks .is-award { grid-column: auto; }
+.member-picks p:not(.is-award) + .is-award:last-of-type { grid-column: 1 / -1; }   /* 수상이 하나면 한 줄 전체 */
+.member-picks a, .member-picks b { display: block; font-size: var(--fs-small); font-weight: 600; line-height: 1.45; color: var(--navy); }
+.member-picks .is-top a { font-size: var(--fs-item); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+.member-picks span { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--muted); }
 
-/* members.js 가 붙이는 숫자 5칸 */
-.member-metrics { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 8px; margin-top: 14px; border-top: 1px solid var(--line); }
-.member-metric { display: flex; flex-direction: column-reverse; align-items: center; padding-top: 10px; text-align: center; }   /* 숫자와 이름을 칸 가운데에 */
-.member-metric strong { font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* 숫자 5칸 (_includes/member-metrics.html): 전체 실적 창 맨 위 */
+.member-metrics { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 8px; padding: 18px 0 4px; }
+.member-metric { display: flex; flex-direction: column-reverse; align-items: center; text-align: center; }   /* 숫자와 이름을 칸 가운데에 */
+.member-metric strong { font-size: var(--fs-head); font-weight: 700; color: var(--navy); line-height: 1.2; font-variant-numeric: tabular-nums; }
 .member-metric strong.is-award { color: var(--highlight); }   /* 수상 1 이상: JCR 상위 % 와 같은 성과 색 */
 .member-metric strong.is-zero { font-weight: 400; color: var(--muted); opacity: .6; }
-.member-metric span { font-size: 12px; color: var(--muted); }
+.member-metric span { font-size: var(--fs-micro); color: var(--muted); }
 
-/* members.js 가 붙이는 실적 보기 버튼 + 화면 위 창 (카드가 늘어나지 않음) */
-.member-achievements { display: inline-block; margin-top: 12px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--accent); cursor: pointer; }
-.member-achievements:hover { text-decoration: underline; }
-.member-dialog { width: min(640px, calc(100% - 32px)); max-height: min(80vh, 720px); padding: 0; border: 0; border-radius: var(--radius); color: var(--ink); box-shadow: 0 20px 60px rgba(9,34,61,.25); }
+/* 전체 실적 창 (_includes/member-dialog.html): 사진 창(gallery.css)과 같은 모양 */
+.member-dialog { width: min(720px, calc(100% - 32px)); max-height: min(80vh, 720px); padding: 0; border: 0; border-radius: var(--radius); color: var(--ink); box-shadow: 0 20px 60px rgba(9,34,61,.25); }
 .member-dialog[open] { display: flex; flex-direction: column; }
 .member-dialog::backdrop { background: rgba(9,34,61,.45); }
 .member-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
-.member-dialog-title { font-size: 18px; }
-.member-dialog-close { width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); font: inherit; font-size: 20px; line-height: 1; color: var(--navy); cursor: pointer; }
+.member-dialog-head h3 { font-size: var(--fs-item); }
+.member-dialog-head h3 span { margin-left: 4px; font-size: var(--fs-small); font-weight: 500; color: var(--muted); }
+.member-dialog-close { flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); font: inherit; font-size: 20px; line-height: 1; color: var(--navy); cursor: pointer; }
 .member-dialog-close:hover { border-color: var(--navy); }
-.member-dialog-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 20px; }
-.member-no-records { margin-top: 16px; font-size: 14px; color: var(--muted); }
-.member-list-heading { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--navy); }
-.member-achievement-list { list-style: none; margin: 0; padding: 0; }
-.member-achievement-item { padding: 8px 0; border-bottom: 1px solid var(--line); }
-.member-achievement-item:last-child { border-bottom: 0; }
-.member-record-title { display: block; font-size: 13.5px; font-weight: 500; line-height: 1.45; color: var(--ink); }
-.member-record-meta, .member-record-role { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
-.member-achievement-item .paper-links { display: flex; margin-top: 4px; font-size: 12.5px; }
+.member-dialog-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 20px; outline: none; }
+.member-dialog h4 { margin: 20px 0 6px; font-size: var(--fs-small); font-weight: 700; color: var(--navy); }
+.member-dialog h4 span { margin-left: 2px; font-weight: 400; color: var(--muted); }
+.member-dialog ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.member-dialog li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); line-height: 1.5; }
+.member-dialog li time, .member-dialog li p { font-size: var(--fs-small); color: var(--muted); }
+.member-dialog li b { font-weight: 600; }
+.member-dialog li p { margin-top: 2px; }
+.member-dialog .paper-links { display: flex; margin-top: 4px; font-size: var(--fs-small); }
 
 @media (max-width: 860px) {
   .pi { grid-template-columns: 1fr; gap: 20px; }
@@ -79,13 +87,13 @@
   .pi-cv-count { display: inline; }
   .pi-cv-part .pi-timeline { margin-bottom: 16px; }
   .pi-timeline li { grid-template-columns: 1fr; gap: 2px; }
-  .member-grid { grid-template-columns: 1fr; }
+  .member-detail { grid-template-columns: 140px minmax(0, 1fr); gap: 20px 24px; align-items: start; min-height: 0; }
+  .member-photo { width: 140px; height: 175px; }
+  .member-info { align-self: center; }
+  .member-picks { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
-  /* 좁은 화면: 사진 옆엔 이름·관심 분야만, 숫자·실적은 카드 전체 폭으로 */
-  .member-detail { display: block; padding: 16px; }
-  .member-photo { float: left; width: 80px; height: 98px; margin-right: 14px; }
-  .member-metrics, .member-achievements { clear: both; }
-  .member-metrics { padding-top: 4px; }
-  .member-metric span { font-size: 11px; }
+  .member-detail { grid-template-columns: 120px minmax(0, 1fr); column-gap: 18px; }
+  .member-photo { width: 120px; height: 150px; }
+  .member-interests { margin-top: 8px; font-size: var(--fs-small); }
 }

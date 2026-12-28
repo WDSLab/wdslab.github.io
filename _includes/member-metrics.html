@@ -1,0 +1,4 @@
+{%- comment -%} 숫자 5칸 (member-data.html 다음에 씀). 0 은 흐린 –, 수상 1 이상은 성과 색 {%- endcomment -%}
+{%- assign values = "" | split: "" | push: m_scie | push: m_scopus | push: m_kci | push: m_confs.size | push: m_awards.size -%}
+{%- assign labels = "SCIE,Scopus,KCI,Conference,Awards" | split: "," -%}
+<div class="member-metrics">{% for v in values %}<div class="member-metric"><span>{{ labels[forloop.index0] }}</span><strong{% if v == 0 %} class="is-zero"{% elsif forloop.last %} class="is-award"{% endif %}>{% if v == 0 %}–{% else %}{{ v }}{% endif %}</strong></div>{% endfor %}</div>

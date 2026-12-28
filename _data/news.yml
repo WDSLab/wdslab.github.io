@@ -25,6 +25,7 @@
 - date: 2026.10.28
   category: AWARDS
   text: '김두현, 김남기 학생이 "LG전자와 함께하는 국립창원대학교 AX해커톤 대회" 에서 대상을 수상하였습니다. 축하합니다!'
+  award: LG전자 · 국립창원대학교 AX해커톤 대상
 - date: 2026.10.08
   category: CONFERENCE
   text: 김영휘, 이승우 학생이 10월 8일 아이슬란드에서 열린 Arctic Circle Assembly에서 2건의 발표를 진행했습니다.
@@ -59,9 +60,11 @@
 - date: 2026.08.31
   category: AWARDS
   text: 김영휘 학생이 한국연구재단에서 선발하는 석사우수(이공계)장학생으로 선발되었습니다. 축하합니다!
+  award: 한국연구재단 석사우수(이공계)장학생
 - date: 2026.08.28
   category: AWARDS
   text: 그랜드ICT연구센터가 주관한 2026 창의자율과제 최종발표회에서 주슬기, 김두현, 김남기, 강준규 학생이 우수상을 수상했습니다. 학생들의 연구 성과와 팀워크를 인정받은 수상을 축하합니다.
+  award: 그랜드ICT연구센터 창의자율과제 최종발표회 우수상
 - date: 2026.07.14
   category: PUBLICATIONS
   text: '주슬기 학생이 공동 제1저자로 참여한 “Early red blood cell transfusion burden, hemoglobin at first transfusion, and in-hospital mortality in patients supported with veno-arterial ECMO: a multicenter cohort study” 논문이 Annals of Intensive Care에 게재되었습니다. 축하합니다!'
@@ -110,6 +113,7 @@
 - date: 2026.05.29
   category: PUBLICATIONS
   text: 이승우 학생이 한국산업경영시스템학회 춘계학술대회에서 "해빙 위험도와 운영비용을 고려한 강화학습 기반 북극항로 다목적 최적화"라는 주제로 우수논문상을 수상하였습니다. 축하합니다!
+  award: 한국산업경영시스템학회 춘계학술대회 우수논문상
 - date: 2026.05.29
   category: CONFERENCE
   text: 이승우, 강준규 학생이 한국산업경영시스템학회 춘계학술대회에서 2건의 Oral Presentation을 진행했습니다.
@@ -134,6 +138,7 @@
 - date: 2026.02.23
   category: AWARDS
   text: '강준규 학생이 동계CDE학회에서 "도메인 특화 경량 비전 프레임워크: 컨테이너 BIC 코드 인식을 중심으로"라는 주제로 우수발표상을 수상하였습니다. 축하합니다!'
+  award: 동계CDE학회 우수발표상
 - date: 2026.02.23
   category: LAB NEWS
   text: 강다현 학생이 학부를 졸업했습니다. 축하합니다!
@@ -143,6 +148,9 @@
 - date: 2025.12.23
   category: AWARDS
   text: '제5차 해운항만물류 전문인력양성사업의 성과 발표회에서 김영휘 학생(주제: 깨끗한 북극항로를 위한 AI연구자로서의 시작)이 해양수산부장관상, 김두현 학생(주제: 세상에서 가장 가벼운 항만AI를 위해)이 한국해운협회 회장상을 수상하였습니다. 축하합니다!'
+  award:
+    김영휘: 해운항만물류 전문인력양성사업 성과 발표회 해양수산부장관상
+    김두현: 해운항만물류 전문인력양성사업 성과 발표회 한국해운협회 회장상
 - date: 2025.12.01
   category: LAB NEWS
   text: 우리 연구실이 LG전자로부터 "프로세스 마이닝+인공지능 기반 고객 개인 맞춤형 스마트 운전 로직 개발"이라는 주제로 1년간 연구비 지원을 받습니다.
@@ -161,6 +169,7 @@
 - date: 2025.11.17
   category: AWARDS
   text: '이재훈, 김영휘 학생이 "Arctic Watcher: 북극항로 운항을 위한 최적 의사결정 지원시스템"이라는 주제로 K-해양 AI챌린지 부산 2025 (기업 부문)에 참가하여 우수상(부산광역시 시장상)을 수상했습니다. 축하합니다!'
+  award: K-해양 AI챌린지 부산 2025 우수상(부산광역시 시장상)
   links:
   - type: system
     url: https://arctic.wdslab.org
@@ -169,6 +178,7 @@
 - date: 2025.11.07
   category: AWARDS
   text: 강다현 학생이 제21회 대한산업공학회 대학생경진대회에서 "Agentic Process Automation System을 이용한 학교 급식업무 자동화 서비스"라는 주제로 대상(장관상)을 수상하였습니다. 축하합니다!
+  award: 제21회 대한산업공학회 대학생경진대회 대상(장관상)
   links:
   - type: article
     url: https://kiie.org/newsletter/20251230/newsletter_202512_162.html
@@ -225,6 +235,7 @@
 - date: 2025.08.28
   category: AWARDS
   text: 김두현 학생이 The 19th International Conference on Innovative Computing, Information and Control (ICICIC2025)에서 Best Paper 상을 수상하였습니다. 축하합니다!
+  award: ICICIC2025 Best Paper
 - date: 2025.08.28
   category: CONFERENCE
   text: 이재훈, 김영휘, 이승우, 김두현 학생이 일본 기타큐슈에서 개최된 ICICIC2025에서 3건의 Oral Presentation을 진행했습니다.
@@ -276,6 +287,7 @@
 - date: 2024.10.24
   category: AWARDS
   text: 이승우, 김두현 학생이 제20회 대한산업공학회 대학생경진대회에서 "공간적 특성을 적용한 LLM 기반 초미세먼지 시계열 예측"이라는 주제로 금상을 수상하였습니다. 축하합니다!
+  award: 제20회 대한산업공학회 대학생경진대회 금상
   links:
   - type: article
     url: https://www.busan.com/view/busan/view.php?code=2024110114564571557

@@ -3,8 +3,8 @@ permalink: /projects/
 layout: default
 title: Projects
 nav: projects
-styles: [/assets/projects.css?v=20261124-tabs]
-scripts: [/assets/projects.js?v=20261023-tlbar]
+styles: [/assets/projects.css?v=20261228-turn2s]
+scripts: [/assets/projects.js?v=20261228-turn2s]
 ---
 <section class="pagehero"><div class="shell"><h1>Projects</h1></div></section>
 
@@ -23,27 +23,27 @@ scripts: [/assets/projects.js?v=20261023-tlbar]
 {%- assign keys = "" | split: "" -%}
 {%- for r in site.data.projects -%}{%- assign end_ym = r.period | split: "–" | last | strip -%}{%- if end_ym >= now_ym -%}{%- assign k = end_ym | append: "|" | append: forloop.index0 -%}{%- assign keys = keys | push: k -%}{%- endif -%}{%- endfor -%}
 {%- assign keys = keys | sort -%}
-{%- comment -%} 달력 넘기듯 세로로: 카드가 한 자리에 겹쳐 있고(.tl-stack 격자) 보이는 건 .is-active 하나. ▲▼ 를 누르면 다음 장이 위에서 내려오며 나타남 (projects.js) {%- endcomment -%}
+{%- comment -%} 달력 넘기듯 세로로: 지금 장(.is-active)이 가운데, 다음 장은 아래 · 이전 장은 위에 연하게(.is-near) 비침. --d 는 지금 장에서 몇 번째인지 (projects.js) {%- endcomment -%}
 <div class="tl-wrap">
-  {%- comment -%} 오른쪽 위 묶음: 몇 번째인지 + 위·아래 둥근 단추 (휴대폰은 카드 아래 가운데) {%- endcomment -%}
-  <div class="tl-nav"><p class="tl-count"><b>1</b> / {{ live }}</p><button type="button" class="tl-btn prev" aria-label="Previous project"></button><button type="button" class="tl-btn next" aria-label="Next project"></button></div>
+  {%- comment -%} 오른쪽 가운데 세로 묶음: 위 단추 · 몇 번째인지 · 아래 단추 {%- endcomment -%}
+  <div class="tl-nav"><button type="button" class="tl-btn prev" aria-label="Previous project"></button><p class="tl-count"><b>1</b> / {{ live }}</p><button type="button" class="tl-btn next" aria-label="Next project"></button></div>
   <div class="tl-stack" id="ongoing-timeline" aria-label="Ongoing projects">
     {%- for k in keys -%}
     {%- assign parts = k | split: "|" -%}{%- assign idx = parts[1] | plus: 0 -%}{%- assign r = site.data.projects[idx] -%}
     {%- assign se = r.period | split: "–" -%}{%- assign s_txt = se[0] | strip -%}{%- assign e_txt = se[1] | strip -%}
     {%- assign s_y = s_txt | slice: 0, 4 | plus: 0 -%}{%- assign s_m = s_txt | slice: 5, 2 | plus: 0 -%}{%- assign e_y = e_txt | slice: 0, 4 | plus: 0 -%}{%- assign e_m = e_txt | slice: 5, 2 | plus: 0 -%}
     {%- assign s_i = s_y | times: 12 | plus: s_m -%}{%- assign e_i = e_y | times: 12 | plus: e_m -%}{%- assign n = e_i | minus: s_i | plus: 1 -%}{%- assign left = e_i | minus: now_i -%}
-    <article class="tl-card{% if forloop.first %} is-active{% endif %}" data-start="{{ s_i }}" data-end="{{ e_i }}">
+    <article class="tl-card{% if forloop.first %} is-active{% elsif forloop.index == 2 or forloop.last %} is-near{% endif %}" style="--d: {% if forloop.first %}0{% elsif forloop.index == 2 %}1{% elsif forloop.last %}-1{% else %}2{% endif %}"{% unless forloop.first %} aria-hidden="true"{% endunless %} data-start="{{ s_i }}" data-end="{{ e_i }}">
       {%- comment -%} 왼쪽 로고 칸: _data/partners.yml 에서 funder 로 찾음. 로고 파일이 없으면 약자(abbr) 글자, 그것도 없으면 기관명 앞 글자 {%- endcomment -%}
       {%- assign pl = site.data.partners[r.funder] -%}
       <div class="tl-logo">{% if pl.file %}<img src="{{ '/assets/partners/' | append: pl.file | relative_url }}" alt="{{ r.funder | escape }}" width="100" height="56">{% else %}<span>{{ pl.abbr | default: r.funder | truncate: 6, "" }}</span>{% endif %}</div>
       <div class="tl-body">
-      <p class="tl-range"><b>{{ s_txt }}</b><i>→</i><b>{{ e_txt }}</b></p>
+      <h3>{{ r.title | escape }}</h3>
+      <p class="tl-meta">{{ r.funder | escape }} · {{ r.role }} · <span class="tl-left">{% if left <= 0 %}이번 달 종료{% else %}{{ left }}개월 남음{% endif %}</span></p>
 {%- comment -%} 진행 막대: 모든 카드가 같은 길이, 지난 기간만큼 남색으로 채움 (칸 수가 과제마다 달라 들쭉날쭉하던 달 칸 띠를 대신함) {%- endcomment -%}
 {%- assign elapsed = now_i | minus: s_i -%}{%- assign pct = elapsed | times: 100.0 | divided_by: n -%}{%- if pct < 0 -%}{%- assign pct = 0 -%}{%- elsif pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}
 <div class="tl-bar" role="img" aria-label="진행 {{ pct | round }}%"><i style="width: {{ pct | round: 1 }}%"></i></div>
-      <h3>{{ r.title | escape }}</h3>
-      <p class="tl-meta">{{ r.funder | escape }} · {{ r.role }} · <span class="tl-left">{% if left <= 0 %}이번 달 종료{% else %}{{ left }}개월 남음{% endif %}</span></p>
+      <p class="tl-range"><b>{{ s_txt }}</b><i>→</i><b>{{ e_txt }}</b></p>
       </div>
     </article>
     {%- endfor -%}
@@ -57,7 +57,7 @@ scripts: [/assets/projects.js?v=20261023-tlbar]
   {%- assign shown = 0 -%}
   {%- for r in site.data.projects -%}
   {%- assign end_ym = r.period | split: "–" | last | strip -%}{%- assign is_live = false -%}{%- if end_ym >= now_ym -%}{%- assign is_live = true -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
-  <article class="project" data-category="{{ r.status }}"{% if is_live == false or shown > page_size %} hidden{% endif %}><time>{{ r.period }}</time><div><h3>{{ r.title | escape }}</h3><p>{{ r.funder | escape }} · {{ r.role }}</p></div></article>
+  <article class="project" data-category="{{ r.status }}"{% if is_live == false or shown > page_size %} hidden{% endif %}>{% assign pl = site.data.partners[r.funder] %}<span class="project-logo">{% if pl.file %}<img src="{{ '/assets/partners/' | append: pl.file | relative_url }}" alt="" loading="lazy">{% else %}{{ pl.abbr | default: r.funder }}{% endif %}</span><time>{{ r.period }}</time><div><h3>{{ r.title | escape }}</h3><p>{{ r.funder | escape }} · {{ r.role }}</p></div></article>
   {%- endfor -%}
 </div>
 {% include pager.html pages=pages %}
