@@ -104,10 +104,7 @@ html.js.reveal-init main .section > .shell { transition: none; }
 @keyframes tab-rise { from { opacity: 0; transform: translateY(22px); } }
 @media (prefers-reduced-motion: no-preference) { .tab-rise { animation: tab-rise .7s ease-out; } }
 @media (prefers-reduced-motion: reduce) { html.js main .section > .shell { opacity: 1; transform: none; transition: none; } }
-/* 회색 구간: 흰 구간과 만나는 위·아래 24px 만 서서히 이어짐 (푸터와 만나는 아래쪽은 회색 그대로) */
-.section.alt { background: linear-gradient(var(--bg), var(--bg2) 24px); }
-.section.alt:has(+ .section:not(.alt)) { background: linear-gradient(var(--bg), var(--bg2) 24px, var(--bg2) calc(100% - 24px), var(--bg)); }
-.pagehero:has(+ .section.alt) { border-bottom-color: transparent; }
+.section.alt { background: var(--bg2); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
 .section-head p { color: var(--muted); margin-top: 6px; }
 
