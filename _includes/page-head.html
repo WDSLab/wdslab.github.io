@@ -14,7 +14,12 @@ title: 제목, first · second: 탭 이름, hash: 둘째 탭 주소, match: 둘�
   function fromHash() { show(second.test(location.hash) ? '2' : '1'); }
   tabs.forEach(function (tab) { tab.addEventListener('click', function () {
     history.replaceState(null, '', tab.dataset.view === '2' ? '{{ include.hash }}' : location.pathname + location.search);
+    if (tab.getAttribute('aria-selected') === 'true') return;
     show(tab.dataset.view);
+    document.querySelectorAll('[data-panel="' + tab.dataset.view + '"] > .shell').forEach(function (shell) {   // 누를 때마다 보이는 구역이 다시 떠오름
+      shell.classList.remove('tab-rise'); void shell.offsetWidth;
+      if (shell.getBoundingClientRect().top < innerHeight * 0.88) shell.classList.add('tab-rise');
+    });
   }); });
   window.addEventListener('hashchange', fromHash);
   fromHash();

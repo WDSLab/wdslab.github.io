@@ -100,6 +100,9 @@ html.js main .section { overflow: clip; }   /* 아래로 22px 밀어 둔 내용�
 html.js main .section > .shell { opacity: 0; transform: translateY(22px); transition: opacity .7s ease-out, transform .7s ease-out; }
 html.js main .section > .shell.is-in { opacity: 1; transform: none; }
 html.js.reveal-init main .section > .shell { transition: none; }
+/* 제목 아래 탭을 누를 때마다 바뀐 내용이 같은 모양으로 떠오름 (page-head.html · services.html 이 tab-rise 를 붙임) */
+@keyframes tab-rise { from { opacity: 0; transform: translateY(22px); } }
+@media (prefers-reduced-motion: no-preference) { .tab-rise { animation: tab-rise .7s ease-out; } }
 @media (prefers-reduced-motion: reduce) { html.js main .section > .shell { opacity: 1; transform: none; transition: none; } }
 /* 회색 구간: 흰 구간과 만나는 위·아래 24px 만 서서히 이어짐 (푸터와 만나는 아래쪽은 회색 그대로) */
 .section.alt { background: linear-gradient(var(--bg), var(--bg2) 24px); }
