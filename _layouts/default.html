@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>{{ page.title }} | WDSLab</title>
   <meta name="description" content="{{ page.description | default: site.description }}"/>
-  <script>document.documentElement.classList.add('js')</script>
   {%- comment -%} 새로 고침이면 본문을 잠깐 숨겼다가, 보던 자리로 옮기고 다 그려진 뒤 보여 줌 (안 그러면 연타할 때 맨 위가 잠깐 비침). 1.2초 안전장치 {%- endcomment %}
   <script>document.documentElement.classList.add('js');</script>
   <style>.restoring main, .restoring .footer { visibility: hidden; }</style>
   <script>(function(){try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&(!location.hash||/^#(members|photos|all-papers)$/.test(location.hash))&&Number(sessionStorage.getItem('scroll:'+location.pathname+location.search))>0){var h=document.documentElement;h.classList.add('restoring');setTimeout(function(){h.classList.remove("restoring")},1200);}}catch(e){}})()</script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=20261228-code"/>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=20261228-clean"/>
   {% for css in page.styles %}<link rel="stylesheet" href="{{ css | relative_url }}"/>
   {% endfor %}
 </head>

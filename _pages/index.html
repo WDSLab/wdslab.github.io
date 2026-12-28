@@ -92,7 +92,7 @@ scripts: [/assets/home.js?v=20261228-fade2]
 </ul>
 {% assign shown = site.data.gallery | where_exp: "g", "g.photos.size > 0" %}{% assign first = shown | first %}
 <figure class="news-photo">
-  <img src="{{ first.photos[0] | relative_url }}" alt="{{ first.title }}"/>
+  <img src="{{ first.photos[0] | relative_url }}" alt="{{ first.title }}" loading="lazy"/>
   <figcaption>{{ first.date }} · {{ first.title }}</figcaption>
   <div class="news-nav"><button type="button" class="nav-btn prev" aria-label="Previous photo"></button><button type="button" class="nav-btn next" aria-label="Next photo"></button></div>
   <script type="application/json" id="news-photos">[{% for g in shown %}{"src":{{ g.photos[0] | relative_url | jsonify }},"caption":{{ g.date | append: " · " | append: g.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
