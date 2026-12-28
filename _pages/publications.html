@@ -3,7 +3,7 @@ permalink: /publications/
 layout: default
 title: Publications
 nav: publications
-styles: [/assets/publications.css?v=20261228-type]
+styles: [/assets/publications.css?v=20261228-icon]
 scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
 ---
 {%- assign pubs = site.data.publications -%}
@@ -47,9 +47,9 @@ scripts: [/assets/impact-dashboard.js?v=20261023-tip5]
 {%- else -%}{%- assign mean_if = "—" -%}{%- endif -%}
 {%- assign manuscripts = published.size | plus: revisions.size | plus: submitted.size -%}
 <div class="kpis">
-  <div><strong id="impact-total-records">{{ pubs.size }}</strong><span>Publications</span></div>
-  <div><strong id="impact-scie">{{ scie }}</strong><span>SCIE papers</span></div>
-  <div><strong id="impact-top">{{ top10 }}</strong><span>JCR top 10%</span></div>
+  <div><strong id="impact-total-records">{{ pubs.size }}</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 2h9l4 4v12H8ZM10.500 9v1.600h8V9ZM10.500 12.500v1.600h8v-1.600ZM4 6h2v14h11v2H4Z"/></svg>Publications</span></div>
+  <div><strong id="impact-scie">{{ scie }}</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.200 6.200C9 4.700 6 4 1.500 4v14.200c4.500 0 7.500.6 9.700 2.100ZM12.800 6.200C15 4.700 18 4 22.500 4v14.200c-4.500 0-7.500.6-9.700 2.100Z"/></svg>SCIE papers</span></div>
+  <div><strong id="impact-top">{{ top10 }}</strong><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10v2h4v3a5 5 0 0 1-4.600 5A5 5 0 0 1 13 14.900V18h3.500v3h-9v-3H11v-3.100A5 5 0 0 1 7.600 12 5 5 0 0 1 3 7V4h4ZM5 6v1c0 1.300.8 2.400 2 2.800V6ZM19 6h-2v3.800c1.200-.4 2-1.500 2-2.800Z"/></svg>JCR top 10%</span></div>
 </div>
 <p class="quartiles">Journal papers <b id="impact-published">{{ published.size }}</b> · Mean IF <b id="impact-mean">{{ mean_if }}</b> · JCR Q1 <b id="impact-q1-count">{{ q1 }}</b> · Q2 <b id="impact-q2-count">{{ q2 }}</b> · Q3 <b id="impact-q3-count">{{ q3 }}</b> · Q4 <b id="impact-q4-count">{{ q4 }}</b></p>
 

@@ -5,7 +5,9 @@
 .kpis div { display: flex; flex-direction: column; align-items: center; padding: 16px 0 0; text-align: center; }   /* 숫자와 이름을 칸 가운데에 */
 .kpis strong { font-size: 72px; font-weight: 800; color: var(--navy); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .kpis #impact-top { color: var(--highlight); }   /* 논문 옆 JCR 상위 % 표시와 같은 색 */
-.kpis span { margin-top: 4px; font-size: var(--fs-small); color: var(--muted); }
+.kpis span { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: var(--fs-small); color: var(--muted); }
+.kpis svg { width: 17px; height: 17px; flex: none; fill: var(--navy); }
+@media (max-width: 480px) { .kpis svg { display: none; } }   /* 휴대폰은 세 칸이 좁아 글자만 */
 .quartiles { margin-top: 28px; text-align: center; font-size: var(--fs-small); color: var(--muted); }
 .quartiles b { color: var(--ink); font-weight: 600; }
 
