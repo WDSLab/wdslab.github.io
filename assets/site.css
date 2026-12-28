@@ -38,8 +38,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 main { flex: 1 0 auto; min-width: 0; }
-.page-contact main { display: flex; flex-direction: column; }
-.page-contact main > .section { flex: 1; }   /* 늘어난 자리도 회색 구간으로 채움 (제목 띠만 흰색) */
+/* 긴 화면에서 내용이 짧으면 보이는 마지막 구간이 푸터까지 늘어남 — 회색이 중간에 뚝 끊기지 않게 */
+main { display: flex; flex-direction: column; }
+main > * { flex: none; }
+main > .section:not(:has(~ .section)), html.js:not(.view-2) main > [data-panel="1"]:not(:has(~ [data-panel="1"])) { flex: 1 0 auto; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; display: block; }
@@ -119,6 +121,8 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .hero-bg, .hero-dots, .hero-photo, .hero-campus { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-photo { object-fit: cover; object-position: center 60%; }   /* 지구 사진(세로 그림): 지평선(그림의 67% 지점, data-horizon)이 화면 아래쪽에 오게 60% 위치. 숫자를 바꾸면 home.js 의 0.60 도 같이 */
 .hero-campus { object-fit: cover; object-position: center; opacity: 0; filter: brightness(.5); transform-origin: 50% 55%; will-change: transform, opacity; }   /* 학교 사진: 장면 끝에 home.js 가 화면을 채운 채 1.0→1.08 로 키우며 보이게 함(테두리 안 보임). 흰 글이 읽히게 어둡게 */   /* 지구 사진(세로 그림): 지평선(그림의 68% 지점, data-horizon)이 화면 아래쪽에 오게. 스크롤하면 home.js 가 투명도를 내린다 */
+/* 학교 사진 아래쪽이 다음 흰 구간으로 이어짐. 진하기(--fade)는 home.js 가 사진과 함께 올림 */
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.12) 30%, rgba(255,255,255,.5) 65%, #fff); opacity: var(--fade, 0); pointer-events: none; }
 .hero .shell { position: relative; z-index: 1; width: 100%; text-align: center; pointer-events: none; }
 .hero-copy { transform-origin: 50% 50%; pointer-events: auto; } /* will-change 를 두면 확대한 글자가 흐릿하게 남는다 */
 .hero-kicker { font-size: 16px; font-weight: 500; color: rgba(255,255,255,.7); margin-bottom: 20px; }
@@ -168,7 +172,8 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .scroll-cue { --cue: clamp(34px, 3.1vw, 46px); position: absolute; left: 50%; bottom: calc(var(--cue) * .45); z-index: 1; display: flex; align-items: center; justify-content: center; width: var(--cue); height: var(--cue); border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transform: translateX(-50%); color: #fff; cursor: pointer; transition: opacity .4s ease, background .2s ease; animation: cue-bounce 1.8s ease-in-out infinite; }
 .scroll-cue:hover { background: rgba(255,255,255,.26); text-decoration: none; }
 .scroll-cue.is-hidden { opacity: 0; pointer-events: none; }
-.scroll-cue.cue-end { transition-duration: .8s, .2s; }   /* 사라질 땐 스르륵 */
+.scroll-cue.cue-end { bottom: 130px; transition-duration: .8s, .2s; }   /* 사라질 땐 스르륵. 흰 그라데이션에 묻히지 않게 그 위에 둠 */
+@media (max-width: 860px) { .scroll-cue.cue-end { bottom: 90px; } }
 .scroll-cue i { width: calc(var(--cue) * .27); height: calc(var(--cue) * .27); margin-top: calc(var(--cue) * -.12); border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 @keyframes cue-bounce { 0%, 100% { transform: translate(-50%, 0); } 45% { transform: translate(-50%, 8px); } 60% { transform: translate(-50%, 3px); } 75% { transform: translate(-50%, 6px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
@@ -272,6 +277,10 @@ html.js.reveal-init main .section > .shell { transition: none; }
 .news-photo { position: relative; min-height: 420px; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--navy); }
 .news-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--turn); }
 .news-photo img.is-hidden { opacity: 0; }
+/* 제목: 사진이 바뀌는 2초의 앞 절반에 사라지고 뒤 절반에 나타남 — 두 글이 겹쳐 보이지 않게 */
+.news-photo figcaption { display: grid; align-items: end; }
+.news-photo figcaption span { grid-area: 1 / 1; transition: opacity 1s ease 1s; }
+.news-photo figcaption span.is-hidden { opacity: 0; transition: opacity 1s ease; }
 /* News 사진 넘김 단추: 사진 왼쪽·오른쪽 가운데에 꺾쇠만 (.rail-btn 과 같은 모양). 밝은 사진에서도 보이게 그림자 */
 .nav-btn { position: absolute; top: calc(50% - 20px); z-index: 2; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: .85; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); transition: opacity .2s ease; }
 .nav-btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
@@ -371,6 +380,7 @@ html.js main .coop-section > .shell { opacity: 1; transform: none; transition: n
 @media (max-width: 860px) {
   .news-grid { grid-template-columns: 1fr; }
   .news-photo { min-height: 240px; order: -1; }
+  .hero::after { height: 130px; }
   .hero h1 { font-size: 40px; white-space: normal; }
   .final-title { font-size: 40px; white-space: normal; }
   .footer-top { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 18px; padding-bottom: 14px; }   /* 휴대폰: 세로로, 간격은 좁게 */

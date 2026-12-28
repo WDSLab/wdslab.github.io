@@ -406,6 +406,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const back = front.cloneNode();           // 다음 사진을 뒤에 미리 깔아 두고, 앞 사진을 흐리게 해서 넘김
   back.classList.add('is-hidden');
   figure.insertBefore(back, front);
+  let titles = null;                        // 제목도 두 겹: 앞 제목이 흐려진 뒤 다음 제목이 나타남 (site.css)
+  if (caption) {
+    const a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = caption.textContent.trim(); b.className = 'is-hidden';
+    caption.replaceChildren(a, b); titles = [a, b];
+  }
   let index = 0, shown = front, hidden = back, hovered = false, visible = false, lastUser = -6000;
   figure.addEventListener('mouseenter', () => { hovered = true; });
   figure.addEventListener('mouseleave', () => { hovered = false; });
@@ -419,7 +425,12 @@ document.addEventListener('DOMContentLoaded', () => {
       hidden.src = p.src; hidden.alt = p.caption;
       hidden.classList.remove('is-hidden'); shown.classList.add('is-hidden');
       [shown, hidden] = [hidden, shown];
-      if (caption) caption.textContent = p.caption;
+      if (titles) {
+        const [now, then] = titles;
+        then.textContent = p.caption;
+        then.classList.remove('is-hidden'); now.classList.add('is-hidden');
+        titles = [then, now];
+      }
       texts.forEach((t, i) => t.classList.toggle('is-on', i === index));
     };
     next.src = p.src;

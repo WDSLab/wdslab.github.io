@@ -4,8 +4,8 @@
 .news-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: center; margin: 16px 0 40px; }
 .news-top .news-photo { aspect-ratio: 16 / 10; min-height: 0; }
 .news-top-texts { display: grid; align-items: center; }
-.news-top-text { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity var(--turn), visibility 0s linear 2s; }
-.news-top-text.is-on { visibility: visible; opacity: 1; transition: opacity var(--turn); }
+.news-top-text { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 1s ease, visibility 0s linear 1s; }
+.news-top-text.is-on { visibility: visible; opacity: 1; transition: opacity 1s ease 1s; }
 .news-top-text time { font-size: var(--fs-small); color: var(--muted); }
 .news-top-text h3 { margin-top: 6px; font-size: var(--fs-head); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
 .news-top-text p { margin-top: 12px; font-size: var(--fs-body); line-height: 1.7; }

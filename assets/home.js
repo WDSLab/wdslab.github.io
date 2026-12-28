@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (campus) {
       const land2 = easeOut(seg(p, 0.8, 1));
       campus.style.opacity = land2;
+      hero.style.setProperty('--fade', land2.toFixed(3));   // 사진 아래쪽을 흰 Research Areas 로 잇는 그라데이션도 사진과 함께 나타남 (site.css .hero::after)
       campus.style.transform = land2 > 0 ? `scale(${(1 + 0.08 * land2).toFixed(4)})` : '';
     }
 
