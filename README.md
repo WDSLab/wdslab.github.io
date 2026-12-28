@@ -55,10 +55,10 @@ Shared parts:
 
 ## Current records
 
-- Homepage News: latest 5 of 79 (the rest on the News page)
-- News archive: 79
-- Publications: 82
-- Projects: 44
+- Homepage News: latest 5 of 92 (the rest on the News page)
+- News archive: 92
+- Publications: 99
+- Projects: 46
 - People: 12
 
 ## Local preview
